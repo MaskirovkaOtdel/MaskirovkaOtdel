@@ -9,7 +9,7 @@
 
 ### 💫 About Me
 
-- 🔭 **Current Focus:** Working on **[TerafyingByte](https://github.com/SpyrosVenetis/TerafyingByte)**,
+- 🔭 **Current Focus:** Working on **[AegisPulse](https://github.com/MaskirovkaOtdel/AegisPulse)**,
 **[CrypticMechanic](https://github.com/MaskirovkaOtdel/CrypticMechanic)**,
 **[CoreDeck](https://github.com/MaskirovkaOtdel/CoreDeck)**
 - 🌱 **Learning:** Expanding my knowledge across advanced frameworks and systems architecture (If you expected someone along the lines of Linus Torvalds, Jeff Dean, John Carmack, Fabrice Bellard, Donald Knuth, yes you're bored, Gennady "tourist" Korotkevich or Ken Thompson I apologise!).
