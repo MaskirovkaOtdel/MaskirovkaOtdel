@@ -24,12 +24,12 @@
   <circle class="dot-r" cx="28" cy="24" r="6"/>
   <circle class="dot-y" cx="50" cy="24" r="6"/>
   <circle class="dot-g" cx="72" cy="24" r="6"/>
-  <text x="96" y="30" fill="#64748B" font-size="13">maskirovkaotdel — profile</text>
+  <text x="96" y="30" fill="#64748B" font-size="13">maskirovkaotdel - profile</text>
 
   <g class="line" style="animation-delay:0s">
     <text x="36" y="52" class="prompt">$</text>
     <text x="58" y="52" class="cmd">whoami</text>
-    <text x="36" y="86" class="out">Thodoris Efstathiadis — full-stack software engineer</text>
+    <text x="36" y="86" class="out">Thodoris Efstathiadis - full-stack software engineer</text>
     <rect x="543" y="70" width="10" height="20" class="caret"/>
   </g>
   <g class="line" style="animation-delay:4s">
