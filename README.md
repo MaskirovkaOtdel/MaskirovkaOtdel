@@ -1,12 +1,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/typing-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/typing-banner-light.svg">
-  <img alt="Thodoris Efstathiadis — full-stack software engineer" src="assets/typing-banner-dark.svg" width="100%">
+  <img alt="Thodoris Efstathiadis - full-stack software engineer" src="assets/typing-banner-dark.svg" width="100%">
 </picture>
 
 Full-stack software engineer based in Greece. Software Engineering Intern at Brainfood Digital Media / Intelligent Media Cloud, working across Laravel/Inertia/Vue, TypeScript, and AI-assisted development workflows.
 
-I build developer tools, media platforms, and systems software — and I care about the unglamorous parts: QA gates, served-state verification, CI, and releases that mean something.
+I build developer tools, media platforms, and systems software - and I care about the unglamorous parts: QA gates, served-state verification, CI, and releases that mean something.
 
 ## Currently
 
@@ -18,22 +18,22 @@ I build developer tools, media platforms, and systems software — and I care ab
 
 <table>
 <tr>
-<td><a href="https://github.com/MaskirovkaOtdel/AegisPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-aegispulse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-aegispulse-light.svg"><img alt="AegisPulse — API gateway and zero-trust security middleware in Go" src="assets/project-aegispulse-dark.svg"></picture></a></td>
-<td><a href="https://github.com/MaskirovkaOtdel/LexiMetric"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-leximetric-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-leximetric-light.svg"><img alt="LexiMetric — zero-dependency readability and linguistic profiling engine in TypeScript" src="assets/project-leximetric-dark.svg"></picture></a></td>
+<td><a href="https://github.com/MaskirovkaOtdel/AegisPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-aegispulse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-aegispulse-light.svg"><img alt="AegisPulse - API gateway and zero-trust security middleware in Go" src="assets/project-aegispulse-dark.svg"></picture></a></td>
+<td><a href="https://github.com/MaskirovkaOtdel/LexiMetric"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-leximetric-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-leximetric-light.svg"><img alt="LexiMetric - zero-dependency readability and linguistic profiling engine in TypeScript" src="assets/project-leximetric-dark.svg"></picture></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/MaskirovkaOtdel/CardPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cardpulse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-cardpulse-light.svg"><img alt="CardPulse — dynamic OpenGraph/social card synthesis platform in TypeScript" src="assets/project-cardpulse-dark.svg"></picture></a></td>
-<td><a href="https://github.com/MaskirovkaOtdel/notes-plus-plus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-notes-plus-plus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-notes-plus-plus-light.svg"><img alt="notes-plus-plus — fast, offline-capable notes app" src="assets/project-notes-plus-plus-dark.svg"></picture></a></td>
+<td><a href="https://github.com/MaskirovkaOtdel/CardPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cardpulse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-cardpulse-light.svg"><img alt="CardPulse - dynamic OpenGraph/social card synthesis platform in TypeScript" src="assets/project-cardpulse-dark.svg"></picture></a></td>
+<td><a href="https://github.com/MaskirovkaOtdel/notes-plus-plus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-notes-plus-plus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-notes-plus-plus-light.svg"><img alt="notes-plus-plus - fast, offline-capable notes app" src="assets/project-notes-plus-plus-dark.svg"></picture></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/MaskirovkaOtdel/CrypticMechanic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-crypticmechanic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-crypticmechanic-light.svg"><img alt="CrypticMechanic — turns terminal crashes and stack traces into diagnoses and fix checklists" src="assets/project-crypticmechanic-dark.svg"></picture></a></td>
-<td><a href="https://github.com/MaskirovkaOtdel/chronos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-chronos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-chronos-light.svg"><img alt="chronos — a focus timer that doesn't guilt you" src="assets/project-chronos-dark.svg"></picture></a></td>
+<td><a href="https://github.com/MaskirovkaOtdel/CrypticMechanic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-crypticmechanic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-crypticmechanic-light.svg"><img alt="CrypticMechanic - turns terminal crashes and stack traces into diagnoses and fix checklists" src="assets/project-crypticmechanic-dark.svg"></picture></a></td>
+<td><a href="https://github.com/MaskirovkaOtdel/chronos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-chronos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-chronos-light.svg"><img alt="chronos - a focus timer that doesn't guilt you" src="assets/project-chronos-dark.svg"></picture></a></td>
 </tr>
 </table>
 
 ## Agnostic by design
 
-I don't lock into a single language or ecosystem — I pick the tool that fits the problem and build with everything, for everything. The wall is intentional; the tiers are the honest part.
+I don't lock into a single language or ecosystem - I pick the tool that fits the problem and build with everything, for everything. The wall is intentional; the tiers are the honest part.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-card-dark.svg">
@@ -49,7 +49,7 @@ I don't lock into a single language or ecosystem — I pick the tool that fits t
 **Built with / working knowledge:** C/C++ · Rust · React · Next.js · Nuxt · Angular · Three.js · Express · Firebase · Supabase · Nginx · AWS · Google Cloud · Android SDK · React Native · Unity · Figma · Nmap
 
 <details>
-<summary><b>Exploring / learning</b> — the roadmap (49)</summary>
+<summary><b>Exploring / learning</b> - the roadmap (49)</summary>
 
 Java · Kotlin · Ruby · Swift · Assembly · Svelte/SvelteKit · SolidJS · Bootstrap · Sass · Redux · Webpack · Deno · NestJS · Fastify · Spring Boot · Django · Flask · FastAPI · Gin · Fiber · gRPC · GraphQL · Microsoft SQL Server · Oracle · MongoDB · Elasticsearch · Cassandra · Prisma · InfluxDB · MATLAB · Kubernetes · Terraform · Ansible · Apache · Prometheus · Grafana · Azure · Flutter · Unreal · Godot · OpenGL · Vulkan · Blender · Photoshop · Kali Linux · Wireshark · Metasploit · GDB · Postman
 
@@ -61,7 +61,7 @@ Java · Kotlin · Ruby · Swift · Assembly · Svelte/SvelteKit · SolidJS · Bo
 
 ## Achievement hunt
 
-Tracking GitHub achievements the Steam way — earned through real merged work, updated as they unlock.
+Tracking GitHub achievements the Steam way - earned through real merged work, updated as they unlock.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/achievement-card-dark.svg">
