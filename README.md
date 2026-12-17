@@ -86,6 +86,19 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 
 <!-- Unlock log: badge, date, proof link. Baseline 2026-12-16. -->
 
+| Achievement | How to earn | Tiers | Status |
+| --- | --- | --- | --- |
+| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 6/16 to Bronze |
+| Quickdraw | Close an issue or PR within 5 minutes | One-time | Unlocked |
+| Pair Extraordinaire | Co-authored commits on merged PRs | 1 / 10 / 24 / 48 | Hunting |
+| Galaxy Brain | Accepted answers in repository Discussions | 2 / 8 / 16 / 32 | Hunting |
+| Starstruck | Stars on one repository | 16 / 128 / 512 / 4096 | Hunting - best repo 2/16 |
+| YOLO | Merge my own PR without review | One-time | Hunting |
+| Public Sponsor | Sponsor open source via GitHub Sponsors | One-time | Parked |
+| Finishing Touch | Merged PRs improving GitHub UI quality | 1 / 4 / 16 / 32 | Long shot |
+
+Highlights on the board: Developer Program Member, Security advisory credit, Security Bug Bounty Hunter, Campus Expert, Pro. Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleeve, Open Sourcerer) are not huntable.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MaskirovkaOtdel/MaskirovkaOtdel/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MaskirovkaOtdel/MaskirovkaOtdel/output/github-contribution-grid-snake.svg">
