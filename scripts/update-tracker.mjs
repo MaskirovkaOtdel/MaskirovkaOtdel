@@ -22,16 +22,42 @@ const USER = "MaskirovkaOtdel";
 const API = "https://api.github.com";
 const TOKEN = process.env.GITHUB_TOKEN;
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// The search API allows roughly 30 requests/minute per token and this
+// script shares the installation token with other activity, so a plain
+// 403 rate-limit response is retried with backoff (retry-after header
+// first, then the rate-limit reset time, capped) instead of failing
+// the whole daily run. Non-rate-limit errors throw immediately, in
+// the same message format callers already rely on (for example 404).
 async function api(path) {
-	const res = await fetch(`${API}${path}`, {
-		headers: {
-			accept: "application/vnd.github+json",
-			...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}),
-			"user-agent": "profile-tracker",
-		},
-	});
-	if (!res.ok) throw new Error(`GET ${path} -> ${res.status} ${await res.text()}`);
-	return res.json();
+	let lastErr = null;
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const res = await fetch(`${API}${path}`, {
+			headers: {
+				accept: "application/vnd.github+json",
+				...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}),
+				"user-agent": "profile-tracker",
+			},
+		});
+		if (res.ok) return res.json();
+		const body = await res.text();
+		lastErr = new Error(`GET ${path} -> ${res.status} ${body}`);
+		const isRateLimit =
+			(res.status === 403 || res.status === 429) &&
+			/rate limit/i.test(body);
+		if (!isRateLimit || attempt === 4) throw lastErr;
+		let waitSec = Number(res.headers.get("retry-after")) || 0;
+		if (!waitSec) {
+			const reset = Number(res.headers.get("x-ratelimit-reset")) || 0;
+			if (reset) waitSec = Math.max(0, reset - Math.floor(Date.now() / 1000) + 2);
+		}
+		if (!waitSec) waitSec = 15 * (attempt + 1);
+		waitSec = Math.min(Math.max(waitSec, 5), 65);
+		console.log(`rate limited on ${path.split("?")[0]} - waiting ${waitSec}s (attempt ${attempt + 1})`);
+		await sleep(waitSec * 1000);
+	}
+	throw lastErr;
 }
 
 // Same as api(), but returns null on 404 instead of throwing - used for
@@ -374,6 +400,7 @@ async function focusList() {
 	const lines = [];
 	let mergedTotal = 0;
 	let openTotal = 0;
+	const byUpstream = {};
 	for (const [i, t] of FOCUS_TARGETS.entries()) {
 		const forkName = t.upstream.split("/")[1];
 		const merged = await searchCount(
@@ -385,14 +412,15 @@ async function focusList() {
 		const upstreamRepo = await apiOptional(`/repos/${t.upstream}`);
 		const forkRepo = await apiOptional(`/repos/${USER}/${forkName}`);
 		let forkPart = "no fork yet";
+		let waveBranches = 0;
 		if (forkRepo) {
 			const branches = await api(
 				`/repos/${USER}/${forkName}/branches?per_page=100`,
 			);
-			const extra = branches.filter(
+			waveBranches = branches.filter(
 				(b) => b.name !== forkRepo.default_branch,
 			).length;
-			forkPart = `fork with ${extra} wave branch${extra === 1 ? "" : "es"}`;
+			forkPart = `fork with ${waveBranches} wave branch${waveBranches === 1 ? "" : "es"}`;
 		}
 		const prPart =
 			merged.total_count > 0 || open.total_count > 0
@@ -412,11 +440,18 @@ async function focusList() {
 			: "upstream activity unknown";
 		mergedTotal += merged.total_count;
 		openTotal += open.total_count;
+		byUpstream[t.upstream] = {
+			merged: merged.total_count,
+			open: open.total_count,
+			openNumbers: open.items.map((x) => x.number),
+			waveBranches,
+			hasFork: Boolean(forkRepo),
+		};
 		lines.push(
 			`${i + 1}. [${t.upstream}](https://github.com/${t.upstream}) - ${t.note} - live status: ${prPart}; ${forkPart}; ${pushed}`,
 		);
 	}
-	return { text: lines.join("\n"), mergedTotal, openTotal };
+	return { text: lines.join("\n"), mergedTotal, openTotal, byUpstream };
 }
 
 // --- generated Own projects releases block ---
@@ -453,9 +488,27 @@ async function ownProjectsBlock(today, ownRepos) {
 	].join("\n");
 }
 
-async function liveBlock(today) {
+// Reuses the focusList search results (byUpstream) instead of searching
+// the same three upstreams a second time - that duplicate searching
+// pushed the script into the search rate limit on 2026-12-19 run #5.
+async function liveBlock(today, byUpstream = {}) {
 	const lines = [];
-	for (const t of CONTRIB_TARGETS) lines.push(await targetStatus(t));
+	for (const t of CONTRIB_TARGETS) {
+		const d = byUpstream[t.upstream];
+		if (!d) {
+			lines.push(await targetStatus(t));
+			continue;
+		}
+		const openList = d.openNumbers.map((n) => `#${n}`).join(", ");
+		const parts = [
+			`${d.merged} merged PR${d.merged === 1 ? "" : "s"} upstream`,
+			d.open > 0
+				? `${d.open} open upstream PR${d.open === 1 ? "" : "s"} (${openList}) - pending review, not yet contributions`
+				: `no open upstream PRs`,
+			`${d.waveBranches} wave branch${d.waveBranches === 1 ? "" : "es"} on my fork - work in progress, not upstream contributions until merged`,
+		];
+		lines.push(`- ${t.label} (${t.upstream}): ${parts.join("; ")}`);
+	}
 	const releases = [];
 	for (const repo of ["WarrantyLocker", "ToolLocker"]) {
 		releases.push(await ownReleaseLine(repo));
@@ -730,7 +783,7 @@ const liveEnd = "<!-- LIVE-CONTRIBUTIONS:END -->";
 if (!readme.includes(liveStart) || !readme.includes(liveEnd)) {
 	throw new Error("live contributions markers missing from README.md");
 }
-const block = await liveBlock(today);
+const block = await liveBlock(today, focusData.byUpstream);
 readme = readme.replace(
 	new RegExp(`${liveStart}[\\s\\S]*?${liveEnd}`),
 	`${liveStart}\n${block}\n${liveEnd}`,
