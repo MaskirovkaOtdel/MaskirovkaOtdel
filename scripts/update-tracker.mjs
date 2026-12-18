@@ -143,8 +143,7 @@ function statsCard(theme, s, today) {
 	const r = rating(s);
 	const span = r.nextAt ? r.nextAt - r.floor : 1;
 	const progress = r.nextAt ? Math.min(1, (r.score - r.floor) / span) : 1;
-	const barWidth = Math.round(560 * progress);
-	const ratingRow = `<text class="big" x="32" y="316">${r.grade}</text><text class="lab" x="110" y="300">PROFILE RATING - ${r.score} PTS</text><text class="lab" x="110" y="322">${r.nextAt ? `${r.nextAt - r.score} pts to ${r.nextGrade}` : "Top grade"}</text><rect x="268" y="292" width="560" height="10" rx="5" fill="${THEMES[theme].track}" stroke="${THEMES[theme].stroke}"/><rect x="268" y="292" width="${barWidth}" height="10" rx="5" fill="url(#bar)"/>`;
+	const ratingRow = `<text class="big" x="32" y="316">${r.grade}</text><text class="lab" x="110" y="300">PROFILE RATING - ${r.score} PTS</text><text class="lab" x="110" y="322">${r.nextAt ? `${r.nextAt - r.score} pts to ${r.nextGrade}` : "Top grade"}</text><rect x="380" y="292" width="448" height="10" rx="5" fill="${THEMES[theme].track}" stroke="${THEMES[theme].stroke}"/><rect x="380" y="292" width="${Math.round(448 * progress)}" height="10" rx="5" fill="url(#bar)"/>`;
 	return cardShell(theme, 348, "By the numbers", `Live GitHub stats. Auto-updated ${today}.`, grid + ratingRow);
 }
 
