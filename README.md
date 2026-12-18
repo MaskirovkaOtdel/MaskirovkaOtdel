@@ -10,6 +10,8 @@ I build developer tools, media platforms, and systems software - and I care abou
 
 ## Currently
 
+- Shipped [WarrantyLocker v0.1.0](https://github.com/MaskirovkaOtdel/WarrantyLocker/releases/tag/warrantylocker-v0.1.0) - zero-knowledge local vault, single-file build, provably offline
+
 - Contributing to open source across my 10 focus targets below - Tokless first, OpenCode flagship
 - Building community editions of my own tools (below)
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
@@ -33,16 +35,20 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 
 <table>
 <tr>
+<td><a href="https://github.com/MaskirovkaOtdel/WarrantyLocker"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-warrantylocker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-warrantylocker-light.svg"><img alt="WarrantyLocker - zero-knowledge local vault for documents, receipts and warranty numbers" src="assets/project-warrantylocker-dark.svg"></picture></a></td>
 <td><a href="https://github.com/MaskirovkaOtdel/AegisPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-aegispulse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-aegispulse-light.svg"><img alt="AegisPulse - API gateway and zero-trust security middleware in Go" src="assets/project-aegispulse-dark.svg"></picture></a></td>
+</tr>
+<tr>
 <td><a href="https://github.com/MaskirovkaOtdel/LexiMetric"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-leximetric-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-leximetric-light.svg"><img alt="LexiMetric - zero-dependency readability and linguistic profiling engine in TypeScript" src="assets/project-leximetric-dark.svg"></picture></a></td>
-</tr>
-<tr>
 <td><a href="https://github.com/MaskirovkaOtdel/CardPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cardpulse-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-cardpulse-light.svg"><img alt="CardPulse - dynamic OpenGraph/social card synthesis platform in TypeScript" src="assets/project-cardpulse-dark.svg"></picture></a></td>
-<td><a href="https://github.com/MaskirovkaOtdel/notes-plus-plus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-notes-plus-plus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-notes-plus-plus-light.svg"><img alt="notes-plus-plus - fast, offline-capable notes app" src="assets/project-notes-plus-plus-dark.svg"></picture></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/MaskirovkaOtdel/notes-plus-plus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-notes-plus-plus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-notes-plus-plus-light.svg"><img alt="notes-plus-plus - fast, offline-capable notes app" src="assets/project-notes-plus-plus-dark.svg"></picture></a></td>
 <td><a href="https://github.com/MaskirovkaOtdel/CrypticMechanic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-crypticmechanic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-crypticmechanic-light.svg"><img alt="CrypticMechanic - turns terminal crashes and stack traces into diagnoses and fix checklists" src="assets/project-crypticmechanic-dark.svg"></picture></a></td>
+</tr>
+<tr>
 <td><a href="https://github.com/MaskirovkaOtdel/chronos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-chronos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-chronos-light.svg"><img alt="chronos - a focus timer that doesn't guilt you" src="assets/project-chronos-dark.svg"></picture></a></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-pricewatcher-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-pricewatcher-light.svg"><img alt="Price Watcher - next build, daily-life project #36" src="assets/project-pricewatcher-dark.svg"></picture></td>
 </tr>
 </table>
 
@@ -99,7 +105,13 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 | Finishing Touch | Merged PRs improving GitHub UI quality | 1 / 4 / 16 / 32 | Long shot |
 <!-- ACHIEVEMENT-TABLE:END -->
 
-Highlights on the board: Developer Program Member, Security advisory credit, Security Bug Bounty Hunter, Campus Expert, Pro. Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleeve, Open Sourcerer) are not huntable.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/highlights-card-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/highlights-card-light.svg">
+  <img alt="Also on the board: Developer Program Member, Security advisory credit, Security Bug Bounty Hunter, Campus Expert, GitHub Pro" src="assets/highlights-card-dark.svg" width="100%">
+</picture>
+
+Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleeve, Open Sourcerer) are not huntable.
 
 ## By the numbers
 
