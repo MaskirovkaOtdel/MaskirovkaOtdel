@@ -12,7 +12,7 @@ I build developer tools, media platforms, and systems software - and I care abou
 
 - Shipped [WarrantyLocker v0.1.0](https://github.com/MaskirovkaOtdel/WarrantyLocker/releases/tag/warrantylocker-v0.1.0) - zero-knowledge local vault, single-file build, provably offline
 
-- Contributing to open source across my 10 focus targets below - Tokless first merges in, Ruffle and Flock now in active fork work (audits done, fix branches landing on my forks, upstream PRs in waves)
+- Contributing to open source across my 10 focus targets below - live status under Open-source focus is auto-updated daily from GitHub data
 - Building community editions of my own tools (below)
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
 
@@ -22,14 +22,20 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 
 1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues
 2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver; first issues and PRs open
-3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; deep audit complete (53 verified findings), first fix branch on my fork (FLV VP6 empty-payload panic, gate green), wave 1 in progress - nothing upstream yet
+3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; I lived through the Flash games era - live status below
 4. [mksglu/context-mode](https://github.com/mksglu/context-mode) - daily driver; issue reports (the project takes issues, not PRs)
-5. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment; deep audit complete (22 verified findings), FrankenPHP generic worker mode for #235 built, gated and pushed to my fork - upstream PR pending
+5. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status below
 6. [inertiajs/inertia-laravel-rust](https://github.com/inertiajs/inertia-laravel-rust) - my exact stack in Rust, alpha; watching for an entry point
 7. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust; watching (upstream does not accept outside PRs yet)
 8. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover
 9. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project
 10. [anomalyco/models.dev](https://github.com/anomalyco/models.dev) - model/provider data lane alongside OpenCode
+
+### Live contribution status
+
+<!-- LIVE-CONTRIBUTIONS:START -->
+_Pending first auto-update run._
+<!-- LIVE-CONTRIBUTIONS:END -->
 
 ## Selected projects
 
