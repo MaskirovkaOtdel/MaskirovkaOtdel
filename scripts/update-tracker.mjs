@@ -276,9 +276,11 @@ const endMarker = "<!-- ACHIEVEMENT-TABLE:END -->";
 if (!readme.includes(startMarker) || !readme.includes(endMarker)) {
 	throw new Error("achievement table markers missing from README.md");
 }
+const TABLE_HEADER = `| Achievement | How to earn | Tiers | Status |
+| --- | --- | --- | --- |`;
 readme = readme.replace(
 	new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`),
-	`${startMarker}\n${tableRows(stats, manual)}\n${endMarker}`,
+	`${startMarker}\n${TABLE_HEADER}\n${tableRows(stats, manual)}\n${endMarker}`,
 );
 readme = readme.replace(
 	/Achievement hunt progress: Pull Shark [^"]*/,
