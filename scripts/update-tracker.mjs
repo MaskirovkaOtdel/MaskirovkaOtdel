@@ -281,6 +281,104 @@ async function ownReleaseLine(repo) {
 	return `- ${repo}: latest release ${r.tag_name} (${date})`;
 }
 
+// --- generated Open-source focus list ---
+// Base notes are timeless (why the repo is a target). The lane status
+// after them is derived live on every run: fork existence and branch
+// count, my open/merged upstream PRs, and upstream last-push date.
+// Status wording stays honest: no PRs yet means exactly that.
+
+const FOCUS_TARGETS = [
+	{ upstream: "anomalyco/opencode", note: "flagship daily driver; Windows, environment, and docs issues" },
+	{ upstream: "HoangP8/tokless", note: "daily driver" },
+	{ upstream: "ruffle-rs/ruffle", note: "Flash emulator; I lived through the Flash games era" },
+	{ upstream: "mksglu/context-mode", note: "daily driver; issue reports (the project takes issues, not PRs)" },
+	{ upstream: "flock-php/flock", note: "Laravel dev environment" },
+	{ upstream: "inertiajs/inertia-laravel-rust", note: "my exact stack in Rust, alpha" },
+	{ upstream: "laravel/rust-framework", note: "Laravel patterns in Rust (upstream does not accept outside PRs yet)" },
+	{ upstream: "lissy93/web-check", note: "TypeScript full-stack and cyber crossover" },
+	{ upstream: "sqlfluff/sqlfluff", note: "SQL linting, well-run project" },
+	{ upstream: "anomalyco/models.dev", note: "model/provider data lane alongside OpenCode" },
+];
+
+async function focusList() {
+	const lines = [];
+	for (const [i, t] of FOCUS_TARGETS.entries()) {
+		const forkName = t.upstream.split("/")[1];
+		const merged = await searchCount(
+			`author:${USER} is:pr is:merged repo:${t.upstream}`,
+		);
+		const open = await searchCount(
+			`author:${USER} is:pr is:open repo:${t.upstream}`,
+		);
+		const upstreamRepo = await apiOptional(`/repos/${t.upstream}`);
+		const forkRepo = await apiOptional(`/repos/${USER}/${forkName}`);
+		let forkPart = "no fork yet";
+		if (forkRepo) {
+			const branches = await api(
+				`/repos/${USER}/${forkName}/branches?per_page=100`,
+			);
+			const extra = branches.filter(
+				(b) => b.name !== forkRepo.default_branch,
+			).length;
+			forkPart = `fork with ${extra} wave branch${extra === 1 ? "" : "es"}`;
+		}
+		const prPart =
+			merged.total_count > 0 || open.total_count > 0
+				? [
+						merged.total_count > 0
+							? `${merged.total_count} merged PR${merged.total_count === 1 ? "" : "s"} upstream`
+							: null,
+						open.total_count > 0
+							? `${open.total_count} open upstream PR${open.total_count === 1 ? "" : "s"}`
+							: null,
+					]
+						.filter(Boolean)
+						.join(", ")
+				: "no PRs by me upstream yet";
+		const pushed = upstreamRepo?.pushed_at
+			? `upstream last pushed ${upstreamRepo.pushed_at.slice(0, 10)}`
+			: "upstream activity unknown";
+		lines.push(
+			`${i + 1}. [${t.upstream}](https://github.com/${t.upstream}) - ${t.note} - live status: ${prPart}; ${forkPart}; ${pushed}`,
+		);
+	}
+	return lines.join("\n");
+}
+
+// --- generated Own projects releases block ---
+// Latest release per own repo from the Releases API. WarrantyLocker and
+// ToolLocker always get a line (release, no releases yet, or repo not
+// created yet); every other own repo appears only when it has a release.
+
+async function ownProjectsBlock(today, ownRepos) {
+	const pinned = [];
+	for (const repo of ["WarrantyLocker", "ToolLocker"]) {
+		pinned.push(await ownReleaseLine(repo));
+	}
+	const rest = [];
+	for (const repo of ownRepos) {
+		if (["WarrantyLocker", "ToolLocker", USER].includes(repo.name)) continue;
+		const rel = await apiOptional(
+			`/repos/${USER}/${repo.name}/releases?per_page=1`,
+		);
+		if (rel && rel.length > 0) {
+			const r = rel[0];
+			const date = (r.published_at ?? r.created_at ?? "").slice(0, 10);
+			rest.push({
+				date,
+				line: `- [${repo.name}](https://github.com/${USER}/${repo.name}): latest release ${r.tag_name} (${date})`,
+			});
+		}
+	}
+	rest.sort((a, b) => b.date.localeCompare(a.date));
+	return [
+		`_Auto-updated ${today} from the Releases API by the daily tracker workflow._`,
+		``,
+		...pinned,
+		...rest.map((r) => r.line),
+	].join("\n");
+}
+
 async function liveBlock(today) {
 	const lines = [];
 	for (const t of CONTRIB_TARGETS) lines.push(await targetStatus(t));
@@ -375,6 +473,24 @@ const block = await liveBlock(today);
 readme = readme.replace(
 	new RegExp(`${liveStart}[\\s\\S]*?${liveEnd}`),
 	`${liveStart}\n${block}\n${liveEnd}`,
+);
+const focusStart = "<!-- FOCUS-LIST:START -->";
+const focusEnd = "<!-- FOCUS-LIST:END -->";
+if (!readme.includes(focusStart) || !readme.includes(focusEnd)) {
+	throw new Error("focus list markers missing from README.md");
+}
+readme = readme.replace(
+	new RegExp(`${focusStart}[\\s\\S]*?${focusEnd}`),
+	`${focusStart}\n${await focusList()}\n${focusEnd}`,
+);
+const ownStart = "<!-- OWN-PROJECTS:START -->";
+const ownEnd = "<!-- OWN-PROJECTS:END -->";
+if (!readme.includes(ownStart) || !readme.includes(ownEnd)) {
+	throw new Error("own projects markers missing from README.md");
+}
+readme = readme.replace(
+	new RegExp(`${ownStart}[\\s\\S]*?${ownEnd}`),
+	`${ownStart}\n${await ownProjectsBlock(today, own)}\n${ownEnd}`,
 );
 await writeFile("README.md", readme);
 
