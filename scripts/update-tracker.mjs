@@ -85,7 +85,7 @@ function achievementCard(theme, s, today) {
 	const body = [
 		barRow(theme, 96, "Pull Shark", s.mergedPrs, sharkTarget, sharkSuffix),
 		barRow(theme, 154, "Starstruck", s.bestStars, starTarget, starSuffix),
-		barRow(theme, 212, "External merged PRs", s.externalPrs, 100, "to Claude for OSS bar"),
+		barRow(theme, 212, "External merged PRs", s.externalPrs, 100, "to Claude for OSS"),
 	].join("");
 	return cardShell(
 		theme,
