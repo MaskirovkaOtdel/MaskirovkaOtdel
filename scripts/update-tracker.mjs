@@ -96,6 +96,32 @@ function achievementCard(theme, s, today) {
 	);
 }
 
+// Transparent home-grown rating (NOT github-readme-stats): weighted points
+// from public API metrics only. Grade thresholds are fixed so the rating
+// only moves when the underlying work does.
+function rating(s) {
+	const score =
+		s.mergedPrs * 6 +
+		s.externalPrs * 10 +
+		s.totalStars * 4 +
+		s.followers * 1 +
+		s.publicRepos * 2 +
+		s.forks * 3;
+	const grades = [
+		[800, "S"],
+		[450, "A+"],
+		[300, "A"],
+		[180, "B+"],
+		[90, "B"],
+		[45, "C+"],
+		[0, "C"],
+	];
+	const idx = grades.findIndex(([min]) => score >= min);
+	const [min, grade] = grades[idx];
+	const next = idx > 0 ? grades[idx - 1] : null;
+	return { score, grade, floor: min, nextGrade: next?.[1] ?? null, nextAt: next?.[0] ?? null };
+}
+
 function statsCard(theme, s, today) {
 	const cells = [
 		["PUBLIC REPOS", s.publicRepos],
@@ -105,7 +131,7 @@ function statsCard(theme, s, today) {
 		["EXTERNAL MERGED PRS", s.externalPrs],
 		["FORKS", s.forks],
 	];
-	const body = cells
+	const grid = cells
 		.map(([label, value], i) => {
 			const col = i % 3;
 			const row = Math.floor(i / 3);
@@ -114,7 +140,55 @@ function statsCard(theme, s, today) {
 			return `<text class="big" x="${x}" y="${y}">${value}</text><text class="lab" x="${x}" y="${y + 22}">${label}</text>`;
 		})
 		.join("");
-	return cardShell(theme, 252, "By the numbers", `Live GitHub stats. Auto-updated ${today}.`, body);
+	const r = rating(s);
+	const span = r.nextAt ? r.nextAt - r.floor : 1;
+	const progress = r.nextAt ? Math.min(1, (r.score - r.floor) / span) : 1;
+	const barWidth = Math.round(560 * progress);
+	const ratingRow = `<text class="big" x="32" y="316">${r.grade}</text><text class="lab" x="110" y="300">PROFILE RATING - ${r.score} PTS</text><text class="lab" x="110" y="322">${r.nextAt ? `${r.nextAt - r.score} pts to ${r.nextGrade}` : "Top grade"}</text><rect x="268" y="292" width="560" height="10" rx="5" fill="${THEMES[theme].track}" stroke="${THEMES[theme].stroke}"/><rect x="268" y="292" width="${barWidth}" height="10" rx="5" fill="url(#bar)"/>`;
+	return cardShell(theme, 348, "By the numbers", `Live GitHub stats. Auto-updated ${today}.`, grid + ratingRow);
+}
+
+const LANG_COLORS = {
+	TypeScript: "#3178c6",
+	JavaScript: "#f1e05a",
+	PHP: "#4F5D95",
+	Python: "#3572A5",
+	Shell: "#89e051",
+	HTML: "#e34c26",
+	CSS: "#663399",
+	Vue: "#41b883",
+	Go: "#00ADD8",
+	"C#": "#178600",
+	Rust: "#dea584",
+	Blade: "#f7523f",
+	SCSS: "#c6538c",
+	Dockerfile: "#384d54",
+	Other: "#64748B",
+};
+
+function languagesCard(theme, langs, today) {
+	const total = langs.reduce((sum, [, bytes]) => sum + bytes, 0);
+	let offset = 0;
+	const segments = langs
+		.map(([name, bytes]) => {
+			const width = (bytes / total) * 796;
+			const seg = `<rect x="${32 + offset}" y="86" width="${Math.max(width - 2, 2)}" height="14" fill="${LANG_COLORS[name] ?? "#64748B"}"/>`;
+			offset += width;
+			return seg;
+		})
+		.join("");
+	const rows = langs
+		.map(([name, bytes], i) => {
+			const col = i % 2;
+			const row = Math.floor(i / 2);
+			const x = 32 + col * 406;
+			const y = 140 + row * 34;
+			const pct = ((bytes / total) * 100).toFixed(1);
+			return `<circle cx="${x + 5}" cy="${y - 4}" r="5" fill="${LANG_COLORS[name] ?? "#64748B"}"/><text class="row" x="${x + 20}" y="${y}">${name}</text><text class="val" x="${x + 380}" y="${y}" text-anchor="end">${pct}%</text>`;
+		})
+		.join("");
+	const height = 140 + Math.ceil(langs.length / 2) * 34 + 16;
+	return cardShell(theme, height, "Languages", `Share of code across public repos, by bytes. Auto-updated ${today}.`, segments + rows);
 }
 
 function tableRows(s, manual) {
@@ -170,6 +244,19 @@ const stats = {
 	bestStars,
 };
 
+// Languages: aggregate bytes across own (non-fork) repos.
+const langTotals = new Map();
+for (const repo of own) {
+	const langs = await api(`/repos/${USER}/${repo.name}/languages`);
+	for (const [name, bytes] of Object.entries(langs)) {
+		langTotals.set(name, (langTotals.get(name) ?? 0) + bytes);
+	}
+}
+const sortedLangs = [...langTotals.entries()].sort((a, b) => b[1] - a[1]);
+const topLangs = sortedLangs.slice(0, 7);
+const otherBytes = sortedLangs.slice(7).reduce((sum, [, b]) => sum + b, 0);
+if (otherBytes > 0) topLangs.push(["Other", otherBytes]);
+
 const manual = JSON.parse(await readFile("assets/tracker-manual.json", "utf8"));
 const today = new Date().toISOString().slice(0, 10);
 
@@ -178,6 +265,7 @@ const today = new Date().toISOString().slice(0, 10);
 for (const theme of ["dark", "light"]) {
 	await writeFile(`assets/achievement-card-${theme}.svg`, achievementCard(theme, stats, today));
 	await writeFile(`assets/stats-card-${theme}.svg`, statsCard(theme, stats, today));
+	await writeFile(`assets/languages-card-${theme}.svg`, languagesCard(theme, topLangs, today));
 }
 
 // --- rewrite the README table between markers + card alt text ---
