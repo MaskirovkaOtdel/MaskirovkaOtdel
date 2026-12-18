@@ -1,0 +1,201 @@
+// Auto-updates the achievement tracker + stats cards from the GitHub API.
+// Runs daily via .github/workflows/update-tracker.yml and commits only when
+// a number actually changed. No dependencies - Node 20+ global fetch.
+//
+// Computable from the API: Pull Shark (merged PRs), external merged PRs,
+// Starstruck (best repo stars), repos, total stars, forks, followers.
+// NOT computable: Galaxy Brain + Pair Extraordinaire counts and the
+// one-time badge flags - those live in assets/tracker-manual.json and are
+// preserved verbatim. Edit that file by hand when they move.
+
+import { readFile, writeFile } from "node:fs/promises";
+
+const USER = "MaskirovkaOtdel";
+const API = "https://api.github.com";
+const TOKEN = process.env.GITHUB_TOKEN;
+
+async function api(path) {
+	const res = await fetch(`${API}${path}`, {
+		headers: {
+			accept: "application/vnd.github+json",
+			...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}),
+			"user-agent": "profile-tracker",
+		},
+	});
+	if (!res.ok) throw new Error(`GET ${path} -> ${res.status} ${await res.text()}`);
+	return res.json();
+}
+
+function nextTier(value, tiers) {
+	for (const tier of tiers) if (value < tier) return tier;
+	return null; // max tier reached
+}
+
+function tierLabel(value, tiers, names) {
+	const next = nextTier(value, tiers);
+	if (next === null) return "Gold reached";
+	return `${value} / ${next} to ${names[next] ?? "next tier"}`;
+}
+
+const THEMES = {
+	dark: {
+		bg: "#0F172A",
+		panel: "#111C33",
+		stroke: "#1E3A5F",
+		track: "#16233F",
+		title: "#F8FAFC",
+		row: "#F8FAFC",
+		sub: "#94A3B8",
+		val: "#94A3B8",
+	},
+	light: {
+		bg: "#F8FAFC",
+		panel: "#FFFFFF",
+		stroke: "#CBD5E1",
+		track: "#E2E8F0",
+		title: "#0F172A",
+		row: "#0F172A",
+		sub: "#64748B",
+		val: "#64748B",
+	},
+};
+
+function cardShell(theme, height, title, subtitle, body) {
+	const t = THEMES[theme];
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="${height}" viewBox="0 0 860 ${height}" role="img" aria-label="${title}">
+<defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38BDF8"/><stop offset="0.5" stop-color="#818CF8"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284C7"/><stop offset="0.6" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>
+<style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.title{fill:${t.title};font-size:19px;font-weight:700}.sub{fill:${t.sub};font-size:12.5px}.row{fill:${t.row};font-size:14px;font-weight:600}.val{fill:${t.val};font-size:12.5px}.big{fill:${t.row};font-size:26px;font-weight:700}.lab{fill:${t.sub};font-size:11.5px;letter-spacing:1px}</style>
+<rect width="860" height="${height}" rx="14" fill="${t.bg}"/><rect x="1" y="1" width="858" height="${height - 2}" rx="14" fill="${t.panel}" stroke="${t.stroke}"/><rect x="1" y="1" width="858" height="3" rx="1.5" fill="url(#edge)"/><text class="title" x="32" y="42">${title}</text><text class="sub" x="32" y="63">${subtitle}</text>
+${body}</svg>
+`;
+}
+
+function barRow(theme, y, label, value, target, suffix) {
+	const t = THEMES[theme];
+	const width = Math.max(value > 0 ? 10 : 0, Math.round((796 * Math.min(value, target)) / target));
+	return `<text class="row" x="32" y="${y}">${label}</text><text class="val" x="828" y="${y}" text-anchor="end">${value} / ${target} ${suffix}</text><rect x="32" y="${y + 10}" width="796" height="10" rx="5" fill="${t.track}" stroke="${t.stroke}"/><rect x="32" y="${y + 10}" width="${width}" height="10" rx="5" fill="url(#bar)"/>`;
+}
+
+function achievementCard(theme, s, today) {
+	const sharkTarget = nextTier(s.mergedPrs, [2, 16, 128, 1024]) ?? 1024;
+	const sharkSuffix = `to ${{ 16: "Bronze", 128: "Silver", 1024: "Gold" }[sharkTarget] ?? "Gold"}`;
+	const starTarget = nextTier(s.bestStars, [16, 128, 512, 4096]) ?? 4096;
+	const starSuffix = `to ${{ 16: "Base", 128: "Bronze", 512: "Silver", 4096: "Gold" }[starTarget] ?? "Gold"}`;
+	const body = [
+		barRow(theme, 96, "Pull Shark", s.mergedPrs, sharkTarget, sharkSuffix),
+		barRow(theme, 154, "Starstruck", s.bestStars, starTarget, starSuffix),
+		barRow(theme, 212, "External merged PRs", s.externalPrs, 100, "to Claude for OSS bar"),
+	].join("");
+	return cardShell(
+		theme,
+		288,
+		"Achievement hunt",
+		`Earned through real merged work. Auto-updated ${today}.`,
+		body,
+	);
+}
+
+function statsCard(theme, s, today) {
+	const cells = [
+		["PUBLIC REPOS", s.publicRepos],
+		["TOTAL STARS", s.totalStars],
+		["FOLLOWERS", s.followers],
+		["MERGED PRS", s.mergedPrs],
+		["EXTERNAL MERGED PRS", s.externalPrs],
+		["FORKS", s.forks],
+	];
+	const body = cells
+		.map(([label, value], i) => {
+			const col = i % 3;
+			const row = Math.floor(i / 3);
+			const x = 32 + col * 272;
+			const y = 118 + row * 78;
+			return `<text class="big" x="${x}" y="${y}">${value}</text><text class="lab" x="${x}" y="${y + 22}">${label}</text>`;
+		})
+		.join("");
+	return cardShell(theme, 252, "By the numbers", `Live GitHub stats. Auto-updated ${today}.`, body);
+}
+
+function tableRows(s, manual) {
+	const shark = tierLabel(s.mergedPrs, [2, 16, 128, 1024], {
+		16: "Bronze",
+		128: "Silver",
+		1024: "Gold",
+	});
+	const star = tierLabel(s.bestStars, [16, 128, 512, 4096], {
+		16: "Base",
+		128: "Bronze",
+		512: "Silver",
+		4096: "Gold",
+	});
+	const unlocked = (v) => (v >= 2 ? "Unlocked" : "Hunting");
+	return [
+		`| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | ${s.mergedPrs >= 2 ? "Unlocked" : "Hunting"} - ${shark} |`,
+		`| Quickdraw | Close an issue or PR within 5 minutes | One-time | ${manual.quickdraw ? "Unlocked" : "Hunting"} |`,
+		`| Pair Extraordinaire | Co-authored commits on merged PRs | 1 / 10 / 24 / 48 | ${manual.pair >= 1 ? "Unlocked" : "Hunting"} - ${manual.pair}/1 to Base |`,
+		`| Galaxy Brain | Accepted answers in repository Discussions | 2 / 8 / 16 / 32 | ${unlocked(manual.galaxy)} - ${manual.galaxy}/2 to Base |`,
+		`| Starstruck | Stars on one repository | 16 / 128 / 512 / 4096 | ${s.bestStars >= 16 ? "Unlocked" : "Hunting"} - best repo ${star} |`,
+		`| YOLO | Merge my own PR without review | One-time | ${manual.yolo ? "Unlocked" : "Hunting"} |`,
+		`| Public Sponsor | Sponsor open source via GitHub Sponsors | One-time | ${manual.sponsor ? "Unlocked" : "Parked"} |`,
+		`| Finishing Touch | Merged PRs improving GitHub UI quality | 1 / 4 / 16 / 32 | Long shot |`,
+	].join("\n");
+}
+
+// --- gather ---
+
+const user = await api(`/users/${USER}`);
+const repos = await api(`/users/${USER}/repos?per_page=100&type=owner`);
+const own = repos.filter((r) => !r.fork);
+const forks = repos.length - own.length;
+const totalStars = own.reduce((sum, r) => sum + r.stargazers_count, 0);
+const bestStars = own.reduce((max, r) => Math.max(max, r.stargazers_count), 0);
+
+const search = await api(
+	`/search/issues?q=${encodeURIComponent(`author:${USER} is:pr is:merged`)}&per_page=100`,
+);
+const mergedPrs = search.total_count;
+const externalPrs = search.items.filter((item) => {
+	const owner = item.repository_url.split("/repos/")[1]?.split("/")[0];
+	return owner !== USER;
+}).length;
+
+const stats = {
+	publicRepos: user.public_repos,
+	totalStars,
+	followers: user.followers,
+	mergedPrs,
+	externalPrs,
+	forks,
+	bestStars,
+};
+
+const manual = JSON.parse(await readFile("assets/tracker-manual.json", "utf8"));
+const today = new Date().toISOString().slice(0, 10);
+
+// --- write cards ---
+
+for (const theme of ["dark", "light"]) {
+	await writeFile(`assets/achievement-card-${theme}.svg`, achievementCard(theme, stats, today));
+	await writeFile(`assets/stats-card-${theme}.svg`, statsCard(theme, stats, today));
+}
+
+// --- rewrite the README table between markers + card alt text ---
+
+let readme = await readFile("README.md", "utf8");
+const startMarker = "<!-- ACHIEVEMENT-TABLE:START -->";
+const endMarker = "<!-- ACHIEVEMENT-TABLE:END -->";
+if (!readme.includes(startMarker) || !readme.includes(endMarker)) {
+	throw new Error("achievement table markers missing from README.md");
+}
+readme = readme.replace(
+	new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`),
+	`${startMarker}\n${tableRows(stats, manual)}\n${endMarker}`,
+);
+readme = readme.replace(
+	/Achievement hunt progress: Pull Shark [^"]*/,
+	`Achievement hunt progress: Pull Shark ${stats.mergedPrs}/16, Starstruck ${stats.bestStars}/16, external merged PRs ${stats.externalPrs}/100`,
+);
+await writeFile("README.md", readme);
+
+console.log(JSON.stringify({ ...stats, today }));
