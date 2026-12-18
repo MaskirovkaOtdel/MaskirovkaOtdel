@@ -81,7 +81,7 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/achievement-card-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/achievement-card-light.svg">
-  <img alt="Achievement hunt progress: Pull Shark 10/16, Starstruck 2/16, external merged PRs 2/100" src="assets/achievement-card-dark.svg" width="100%">
+  <img alt="Achievement hunt progress: Pull Shark 13/16, Starstruck 2/16, external merged PRs 2/100" src="assets/achievement-card-dark.svg" width="100%">
 </picture>
 
 <!-- Unlock log: badge, date, proof link. Baseline 2026-12-16. -->
@@ -89,7 +89,7 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 | Achievement | How to earn | Tiers | Status |
 | --- | --- | --- | --- |
 <!-- ACHIEVEMENT-TABLE:START -->
-| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 10 / 16 to Bronze |
+| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 13 / 16 to Bronze |
 | Quickdraw | Close an issue or PR within 5 minutes | One-time | Unlocked |
 | Pair Extraordinaire | Co-authored commits on merged PRs | 1 / 10 / 24 / 48 | Hunting - 0/1 to Base |
 | Galaxy Brain | Accepted answers in repository Discussions | 2 / 8 / 16 / 32 | Hunting - 0/2 to Base |
@@ -107,6 +107,12 @@ Highlights on the board: Developer Program Member, Security advisory credit, Sec
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-card-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-card-light.svg">
   <img alt="GitHub stats, auto-updated daily" src="assets/stats-card-dark.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-card-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/languages-card-light.svg">
+  <img alt="Languages used across public repos, auto-updated daily" src="assets/languages-card-dark.svg" width="100%">
 </picture>
 
 <picture>
