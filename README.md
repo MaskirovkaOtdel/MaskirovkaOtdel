@@ -167,10 +167,24 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 </picture>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-card-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/metrics-card-light.svg">
+  <img alt="GitHub metrics, auto-updated daily" src="assets/metrics-card-dark.svg" width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MaskirovkaOtdel/MaskirovkaOtdel/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MaskirovkaOtdel/MaskirovkaOtdel/output/github-contribution-grid-snake.svg">
   <img alt="Contribution graph snake" src="https://raw.githubusercontent.com/MaskirovkaOtdel/MaskirovkaOtdel/output/github-contribution-grid-snake.svg" width="100%">
 </picture>
+
+## Recent activity
+
+<!-- RECENT-ACTIVITY:START -->
+_Auto-updated 2026-12-18 from live GitHub data by the daily tracker workflow._
+
+- Loading on the next daily run
+<!-- RECENT-ACTIVITY:END -->
 
 ## Connect
 
