@@ -26,6 +26,24 @@ async function api(path) {
 	return res.json();
 }
 
+// Same as api(), but returns null on 404 instead of throwing - used for
+// optional repos (for example ToolLocker before it is created).
+async function apiOptional(path) {
+	try {
+		return await api(path);
+	} catch (err) {
+		if (String(err.message).includes("-> 404")) return null;
+		throw err;
+	}
+}
+
+async function searchCount(query) {
+	const data = await api(
+		`/search/issues?q=${encodeURIComponent(query)}&per_page=100`,
+	);
+	return data;
+}
+
 function nextTier(value, tiers) {
 	for (const tier of tiers) if (value < tier) return tier;
 	return null; // max tier reached
@@ -215,6 +233,69 @@ function tableRows(s, manual) {
 	].join("\n");
 }
 
+// --- live contribution status (generated README block) ---
+// Honest-status rules: a merged upstream PR is a contribution; an open
+// upstream PR is pending review; branches on my fork are work in progress
+// only and are never described as contributions until merged upstream.
+
+const CONTRIB_TARGETS = [
+	{ label: "Tokless", upstream: "HoangP8/tokless", fork: "tokless" },
+	{ label: "Ruffle", upstream: "ruffle-rs/ruffle", fork: "ruffle" },
+	{ label: "Flock", upstream: "flock-php/flock", fork: "flock" },
+];
+
+async function targetStatus(t) {
+	const merged = await searchCount(
+		`author:${USER} is:pr is:merged repo:${t.upstream}`,
+	);
+	const open = await searchCount(
+		`author:${USER} is:pr is:open repo:${t.upstream}`,
+	);
+	const forkRepo = await apiOptional(`/repos/${USER}/${t.fork}`);
+	let waveBranches = 0;
+	if (forkRepo) {
+		const branches = await api(
+			`/repos/${USER}/${t.fork}/branches?per_page=100`,
+		);
+		waveBranches = branches.filter(
+			(b) => b.name !== forkRepo.default_branch,
+		).length;
+	}
+	const openList = open.items.map((i) => `#${i.number}`).join(", ");
+	const parts = [
+		`${merged.total_count} merged PR${merged.total_count === 1 ? "" : "s"} upstream`,
+		open.total_count > 0
+			? `${open.total_count} open upstream PR${open.total_count === 1 ? "" : "s"} (${openList}) - pending review, not yet contributions`
+			: `no open upstream PRs`,
+		`${waveBranches} wave branch${waveBranches === 1 ? "" : "es"} on my fork - work in progress, not upstream contributions until merged`,
+	];
+	return `- ${t.label} (${t.upstream}): ${parts.join("; ")}`;
+}
+
+async function ownReleaseLine(repo) {
+	const rel = await apiOptional(`/repos/${USER}/${repo}/releases?per_page=1`);
+	if (rel === null) return `- ${repo}: repo not created yet`;
+	if (rel.length === 0) return `- ${repo}: no releases yet`;
+	const r = rel[0];
+	const date = (r.published_at ?? r.created_at ?? "").slice(0, 10);
+	return `- ${repo}: latest release ${r.tag_name} (${date})`;
+}
+
+async function liveBlock(today) {
+	const lines = [];
+	for (const t of CONTRIB_TARGETS) lines.push(await targetStatus(t));
+	const releases = [];
+	for (const repo of ["WarrantyLocker", "ToolLocker"]) {
+		releases.push(await ownReleaseLine(repo));
+	}
+	return [
+		`_Auto-updated ${today} from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._`,
+		``,
+		...lines,
+		...releases,
+	].join("\n");
+}
+
 // --- gather ---
 
 const user = await api(`/users/${USER}`);
@@ -284,6 +365,16 @@ readme = readme.replace(
 readme = readme.replace(
 	/Achievement hunt progress: Pull Shark [^"]*/,
 	`Achievement hunt progress: Pull Shark ${stats.mergedPrs}/16, Starstruck ${stats.bestStars}/16, external merged PRs ${stats.externalPrs}/100`,
+);
+const liveStart = "<!-- LIVE-CONTRIBUTIONS:START -->";
+const liveEnd = "<!-- LIVE-CONTRIBUTIONS:END -->";
+if (!readme.includes(liveStart) || !readme.includes(liveEnd)) {
+	throw new Error("live contributions markers missing from README.md");
+}
+const block = await liveBlock(today);
+readme = readme.replace(
+	new RegExp(`${liveStart}[\\s\\S]*?${liveEnd}`),
+	`${liveStart}\n${block}\n${liveEnd}`,
 );
 await writeFile("README.md", readme);
 
