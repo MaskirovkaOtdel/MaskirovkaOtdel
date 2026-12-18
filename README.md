@@ -20,6 +20,7 @@ I build developer tools, media platforms, and systems software - and I care abou
 
 My current 10 contribution targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming.
 
+<!-- FOCUS-LIST:START -->
 1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues
 2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver; first issues and PRs open
 3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; I lived through the Flash games era - live status below
@@ -30,6 +31,7 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 8. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover
 9. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project
 10. [anomalyco/models.dev](https://github.com/anomalyco/models.dev) - model/provider data lane alongside OpenCode
+<!-- FOCUS-LIST:END -->
 
 ### Live contribution status
 
@@ -63,6 +65,12 @@ _Auto-updated 2026-12-18 from live GitHub data by the daily tracker workflow. Me
 <td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-pricewatcher-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-pricewatcher-light.svg"><img alt="Price Watcher - next build, daily-life project #36" src="assets/project-pricewatcher-dark.svg"></picture></td>
 </tr>
 </table>
+
+### Own projects - latest releases
+
+<!-- OWN-PROJECTS:START -->
+_Pending first auto-update run._
+<!-- OWN-PROJECTS:END -->
 
 ## Agnostic by design
 
