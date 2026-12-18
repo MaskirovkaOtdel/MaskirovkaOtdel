@@ -3,10 +3,16 @@
 // a number actually changed. No dependencies - Node 20+ global fetch.
 //
 // Computable from the API: Pull Shark (merged PRs), external merged PRs,
-// Starstruck (best repo stars), repos, total stars, forks, followers.
+// Starstruck (best repo stars), repos, total stars, forks, followers,
+// Finishing Touch (merged PRs in the github org), the Currently block
+// (latest release overall, newest own repo, focus totals, release count),
+// and the achievement summary (unlocked list + closest-next progress).
 // NOT computable: Galaxy Brain + Pair Extraordinaire counts and the
-// one-time badge flags - those live in assets/tracker-manual.json and are
-// preserved verbatim. Edit that file by hand when they move.
+// one-time badge flags (Quickdraw/YOLO/Public Sponsor - no public API
+// exposes a user's badge state, discussion-answer counts, or private
+// sponsorships to the repo workflow token) - those live in
+// assets/tracker-manual.json and are preserved verbatim. Edit that file
+// by hand when they move.
 
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -208,7 +214,7 @@ function languagesCard(theme, langs, today) {
 	return cardShell(theme, height, "Languages", `Share of code across public repos, by bytes. Auto-updated ${today}.`, segments + rows);
 }
 
-function tableRows(s, manual) {
+function tableRows(s, manual, finishing = 0) {
 	const shark = tierLabel(s.mergedPrs, [2, 16, 128, 1024], {
 		16: "Bronze",
 		128: "Silver",
@@ -229,7 +235,7 @@ function tableRows(s, manual) {
 		`| Starstruck | Stars on one repository | 16 / 128 / 512 / 4096 | ${s.bestStars >= 16 ? "Unlocked" : "Hunting"} - best repo ${star} |`,
 		`| YOLO | Merge my own PR without review | One-time | ${manual.yolo ? "Unlocked" : "Hunting"} |`,
 		`| Public Sponsor | Sponsor open source via GitHub Sponsors | One-time | ${manual.sponsor ? "Unlocked" : "Parked"} |`,
-		`| Finishing Touch | Merged PRs improving GitHub UI quality | 1 / 4 / 16 / 32 | Long shot |`,
+		`| Finishing Touch | Merged PRs improving GitHub UI quality | 1 / 4 / 16 / 32 | ${finishing >= 1 ? `Unlocked - ${finishing} merged in the github org` : "Long shot - 0 merged in the github org"} |`,
 	].join("\n");
 }
 
@@ -302,6 +308,8 @@ const FOCUS_TARGETS = [
 
 async function focusList() {
 	const lines = [];
+	let mergedTotal = 0;
+	let openTotal = 0;
 	for (const [i, t] of FOCUS_TARGETS.entries()) {
 		const forkName = t.upstream.split("/")[1];
 		const merged = await searchCount(
@@ -338,11 +346,13 @@ async function focusList() {
 		const pushed = upstreamRepo?.pushed_at
 			? `upstream last pushed ${upstreamRepo.pushed_at.slice(0, 10)}`
 			: "upstream activity unknown";
+		mergedTotal += merged.total_count;
+		openTotal += open.total_count;
 		lines.push(
 			`${i + 1}. [${t.upstream}](https://github.com/${t.upstream}) - ${t.note} - live status: ${prPart}; ${forkPart}; ${pushed}`,
 		);
 	}
-	return lines.join("\n");
+	return { text: lines.join("\n"), mergedTotal, openTotal };
 }
 
 // --- generated Own projects releases block ---
@@ -394,6 +404,96 @@ async function liveBlock(today) {
 	].join("\n");
 }
 
+// --- generated Currently block ---
+// Every line is derived live: latest release across own repos, newest
+// own repo by creation date, focus-target PR totals (from focusList),
+// and how many own repos carry a release. Positioning bullets (for
+// example the hardware line in the README) stay outside the markers.
+
+async function currentlyBlock(today, ownRepos, focus) {
+	let latest = null;
+	let releasedRepos = 0;
+	for (const repo of ownRepos) {
+		if (repo.name === USER) continue;
+		const rel = await apiOptional(
+			`/repos/${USER}/${repo.name}/releases?per_page=1`,
+		);
+		if (rel && rel.length > 0) {
+			releasedRepos += 1;
+			const r = rel[0];
+			const date = (r.published_at ?? r.created_at ?? "").slice(0, 10);
+			if (!latest || date > latest.date) {
+				latest = { repo: repo.name, tag: r.tag_name, date };
+			}
+		}
+	}
+	const newest = ownRepos
+		.filter((r) => r.name !== USER)
+		.slice()
+		.sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""))[0];
+	const lines = [
+		`_Auto-updated ${today} from live GitHub data by the daily tracker workflow._`,
+		``,
+	];
+	if (latest) {
+		lines.push(
+			`- Latest ship: [${latest.repo} ${latest.tag}](https://github.com/${USER}/${latest.repo}/releases/tag/${latest.tag}) (${latest.date})`,
+		);
+	}
+	if (newest) {
+		const desc = newest.description ? ` - ${newest.description}` : "";
+		lines.push(
+			`- Newest project: [${newest.name}](https://github.com/${USER}/${newest.name})${desc} (created ${(newest.created_at ?? "").slice(0, 10)})`,
+		);
+	}
+	lines.push(
+		`- Contributing to open source across my ${FOCUS_TARGETS.length} focus targets below - ${focus.mergedTotal} merged upstream PR${focus.mergedTotal === 1 ? "" : "s"} so far, ${focus.openTotal} open upstream PR${focus.openTotal === 1 ? "" : "s"} in review; live per-target status under Open-source focus is auto-updated daily from GitHub data`,
+	);
+	lines.push(
+		`- Building community editions of my own tools - ${ownRepos.filter((r) => r.name !== USER).length} public projects, ${releasedRepos} with releases (below)`,
+	);
+	return lines.join("\n");
+}
+
+// --- generated achievement summary (under the achievement table) ---
+// Unlocked list and closest-next progress, derived from the same stats
+// and manual flags the table uses. Manual flags appear here only as
+// already-recorded facts (Quickdraw/YOLO/Sponsor); nothing is inferred
+// about badge state the API cannot see.
+
+function achievementSummary(s, manual) {
+	const unlocked = [];
+	if (s.mergedPrs >= 2) {
+		const tier =
+			s.mergedPrs >= 1024
+				? "Gold"
+				: s.mergedPrs >= 128
+					? "Silver"
+					: s.mergedPrs >= 16
+						? "Bronze"
+						: "Base";
+		unlocked.push(`Pull Shark (${tier} - ${s.mergedPrs} merged PRs)`);
+	}
+	if (manual.quickdraw) unlocked.push("Quickdraw");
+	if (manual.yolo) unlocked.push("YOLO");
+	if (s.bestStars >= 16) unlocked.push("Starstruck");
+	const hunting = [
+		{ name: "Pull Shark", value: s.mergedPrs, target: nextTier(s.mergedPrs, [2, 16, 128, 1024]) },
+		{ name: "Starstruck", value: s.bestStars, target: nextTier(s.bestStars, [16, 128, 512, 4096]) },
+		{ name: "Pair Extraordinaire", value: manual.pair, target: nextTier(manual.pair, [1, 10, 24, 48]) },
+		{ name: "Galaxy Brain", value: manual.galaxy, target: nextTier(manual.galaxy, [2, 8, 16, 32]) },
+	]
+		.filter((h) => h.target !== null)
+		.map((h) => ({ ...h, frac: h.value / h.target }))
+		.sort((a, b) => b.frac - a.frac)
+		.slice(0, 3);
+	const lines = [
+		`- Unlocked so far: ${unlocked.length > 0 ? unlocked.join(", ") : "none yet"}`,
+		`- Closest next: ${hunting.map((h) => `${h.name} - ${h.value}/${h.target}`).join("; ")}`,
+	];
+	return lines.join("\n");
+}
+
 // --- gather ---
 
 const user = await api(`/users/${USER}`);
@@ -438,6 +538,16 @@ if (otherBytes > 0) topLangs.push(["Other", otherBytes]);
 const manual = JSON.parse(await readFile("assets/tracker-manual.json", "utf8"));
 const today = new Date().toISOString().slice(0, 10);
 
+// Finishing Touch proxy the API can actually prove: merged PRs authored
+// by the user in repositories owned by the github org.
+const finishingSearch = await searchCount(
+	`author:${USER} is:pr is:merged org:github`,
+);
+const finishing = finishingSearch.total_count;
+
+// Focus list is computed once and reused for the Currently totals.
+const focusData = await focusList();
+
 // --- write cards ---
 
 for (const theme of ["dark", "light"]) {
@@ -458,7 +568,25 @@ const TABLE_HEADER = `| Achievement | How to earn | Tiers | Status |
 | --- | --- | --- | --- |`;
 readme = readme.replace(
 	new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`),
-	`${startMarker}\n${TABLE_HEADER}\n${tableRows(stats, manual)}\n${endMarker}`,
+	`${startMarker}\n${TABLE_HEADER}\n${tableRows(stats, manual, finishing)}\n${endMarker}`,
+);
+const achSumStart = "<!-- ACHIEVEMENT-SUMMARY:START -->";
+const achSumEnd = "<!-- ACHIEVEMENT-SUMMARY:END -->";
+if (!readme.includes(achSumStart) || !readme.includes(achSumEnd)) {
+	throw new Error("achievement summary markers missing from README.md");
+}
+readme = readme.replace(
+	new RegExp(`${achSumStart}[\\s\\S]*?${achSumEnd}`),
+	`${achSumStart}\n${achievementSummary(stats, manual)}\n${achSumEnd}`,
+);
+const curStart = "<!-- CURRENTLY:START -->";
+const curEnd = "<!-- CURRENTLY:END -->";
+if (!readme.includes(curStart) || !readme.includes(curEnd)) {
+	throw new Error("currently markers missing from README.md");
+}
+readme = readme.replace(
+	new RegExp(`${curStart}[\\s\\S]*?${curEnd}`),
+	`${curStart}\n${await currentlyBlock(today, own, focusData)}\n${curEnd}`,
 );
 readme = readme.replace(
 	/Achievement hunt progress: Pull Shark [^"]*/,
@@ -481,7 +609,7 @@ if (!readme.includes(focusStart) || !readme.includes(focusEnd)) {
 }
 readme = readme.replace(
 	new RegExp(`${focusStart}[\\s\\S]*?${focusEnd}`),
-	`${focusStart}\n${await focusList()}\n${focusEnd}`,
+	`${focusStart}\n${focusData.text}\n${focusEnd}`,
 );
 const ownStart = "<!-- OWN-PROJECTS:START -->";
 const ownEnd = "<!-- OWN-PROJECTS:END -->";
