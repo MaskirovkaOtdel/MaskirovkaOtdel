@@ -21,16 +21,16 @@ I build developer tools, media platforms, and systems software - and I care abou
 My current 10 contribution targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming.
 
 <!-- FOCUS-LIST:START -->
-1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues
-2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver; first issues and PRs open
-3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; I lived through the Flash games era - live status below
-4. [mksglu/context-mode](https://github.com/mksglu/context-mode) - daily driver; issue reports (the project takes issues, not PRs)
-5. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status below
-6. [inertiajs/inertia-laravel-rust](https://github.com/inertiajs/inertia-laravel-rust) - my exact stack in Rust, alpha; watching for an entry point
-7. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust; watching (upstream does not accept outside PRs yet)
-8. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover
-9. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project
-10. [anomalyco/models.dev](https://github.com/anomalyco/models.dev) - model/provider data lane alongside OpenCode
+1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-18
+2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 6 merged PRs upstream, 7 open upstream PRs; fork with 58 wave branches; upstream last pushed 2026-12-18
+3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; I lived through the Flash games era - live status: 3 open upstream PRs; fork with 8 wave branches; upstream last pushed 2026-12-18
+4. [mksglu/context-mode](https://github.com/mksglu/context-mode) - daily driver; issue reports (the project takes issues, not PRs) - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-18
+5. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: 1 open upstream PR; fork with 26 wave branches; upstream last pushed 2026-12-17
+6. [inertiajs/inertia-laravel-rust](https://github.com/inertiajs/inertia-laravel-rust) - my exact stack in Rust, alpha - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-04
+7. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-18
+8. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-13
+9. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-18
+10. [anomalyco/models.dev](https://github.com/anomalyco/models.dev) - model/provider data lane alongside OpenCode - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-18
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
@@ -38,9 +38,9 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 <!-- LIVE-CONTRIBUTIONS:START -->
 _Auto-updated 2026-12-18 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
-- Tokless (HoangP8/tokless): 6 merged PRs upstream; no open upstream PRs; 58 wave branches on my fork - work in progress, not upstream contributions until merged
-- Ruffle (ruffle-rs/ruffle): 0 merged PRs upstream; 3 open upstream PRs (#25688, #25687, #25686) - pending review, not yet contributions; 4 wave branches on my fork - work in progress, not upstream contributions until merged
-- Flock (flock-php/flock): 0 merged PRs upstream; 1 open upstream PR (#267) - pending review, not yet contributions; 3 wave branches on my fork - work in progress, not upstream contributions until merged
+- Tokless (HoangP8/tokless): 6 merged PRs upstream; 7 open upstream PRs (#98, #97, #95, #94, #93, #92, #91) - pending review, not yet contributions; 58 wave branches on my fork - work in progress, not upstream contributions until merged
+- Ruffle (ruffle-rs/ruffle): 0 merged PRs upstream; 3 open upstream PRs (#25688, #25687, #25686) - pending review, not yet contributions; 8 wave branches on my fork - work in progress, not upstream contributions until merged
+- Flock (flock-php/flock): 0 merged PRs upstream; 1 open upstream PR (#267) - pending review, not yet contributions; 26 wave branches on my fork - work in progress, not upstream contributions until merged
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
 <!-- LIVE-CONTRIBUTIONS:END -->
@@ -69,7 +69,17 @@ _Auto-updated 2026-12-18 from live GitHub data by the daily tracker workflow. Me
 ### Own projects - latest releases
 
 <!-- OWN-PROJECTS:START -->
-_Pending first auto-update run._
+_Auto-updated 2026-12-18 from the Releases API by the daily tracker workflow._
+
+- WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
+- ToolLocker: repo not created yet
+- [AegisPulse](https://github.com/MaskirovkaOtdel/AegisPulse): latest release community-edition-v1.4.0 (2026-10-24)
+- [CoreDeck](https://github.com/MaskirovkaOtdel/CoreDeck): latest release v0.4.0 (2026-10-24)
+- [LexiMetric](https://github.com/MaskirovkaOtdel/LexiMetric): latest release v1.3.0 (2026-10-24)
+- [notes-plus-plus](https://github.com/MaskirovkaOtdel/notes-plus-plus): latest release v0.9.0 (2026-10-22)
+- [CrypticMechanic](https://github.com/MaskirovkaOtdel/CrypticMechanic): latest release community-edition-v1.5.1 (2026-10-17)
+- [IDEV-ADMIN](https://github.com/MaskirovkaOtdel/IDEV-ADMIN): latest release v0.7.0 (2026-10-13)
+- [CardPulse](https://github.com/MaskirovkaOtdel/CardPulse): latest release community-edition-v1.0.0 (2026-09-24)
 <!-- OWN-PROJECTS:END -->
 
 ## Agnostic by design
