@@ -10,10 +10,13 @@ I build developer tools, media platforms, and systems software - and I care abou
 
 ## Currently
 
-- Shipped [WarrantyLocker v0.1.0](https://github.com/MaskirovkaOtdel/WarrantyLocker/releases/tag/warrantylocker-v0.1.0) - zero-knowledge local vault, single-file build, provably offline
+<!-- CURRENTLY:START -->
+_Auto-updated 2026-12-18 from live GitHub data by the daily tracker workflow._
 
+- Latest ship: [WarrantyLocker warrantylocker-v0.1.0](https://github.com/MaskirovkaOtdel/WarrantyLocker/releases/tag/warrantylocker-v0.1.0) (2026-12-18)
 - Contributing to open source across my 10 focus targets below - live status under Open-source focus is auto-updated daily from GitHub data
 - Building community editions of my own tools (below)
+<!-- CURRENTLY:END -->
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
 
 ## Open-source focus
@@ -134,6 +137,11 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 | Public Sponsor | Sponsor open source via GitHub Sponsors | One-time | Parked |
 | Finishing Touch | Merged PRs improving GitHub UI quality | 1 / 4 / 16 / 32 | Long shot |
 <!-- ACHIEVEMENT-TABLE:END -->
+
+<!-- ACHIEVEMENT-SUMMARY:START -->
+- Unlocked so far: Pull Shark (Bronze - 17 merged PRs), Quickdraw
+- Closest next: Starstruck - 2/16; Pair Extraordinaire - 0/1; Galaxy Brain - 0/2
+<!-- ACHIEVEMENT-SUMMARY:END -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/highlights-card-dark.svg">
