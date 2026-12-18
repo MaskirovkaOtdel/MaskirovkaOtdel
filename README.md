@@ -86,9 +86,9 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 
 <!-- Unlock log: badge, date, proof link. Baseline 2026-12-16. -->
 
+<!-- ACHIEVEMENT-TABLE:START -->
 | Achievement | How to earn | Tiers | Status |
 | --- | --- | --- | --- |
-<!-- ACHIEVEMENT-TABLE:START -->
 | Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 13 / 16 to Bronze |
 | Quickdraw | Close an issue or PR within 5 minutes | One-time | Unlocked |
 | Pair Extraordinaire | Co-authored commits on merged PRs | 1 / 10 / 24 / 48 | Hunting - 0/1 to Base |
