@@ -15,7 +15,7 @@ _Auto-updated 2026-12-19 from live GitHub data by the daily tracker workflow._
 
 - Latest ship: [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Newest project: [TesseraDisk](https://github.com/MaskirovkaOtdel/TesseraDisk) - Fast, cross-platform disk space analyzer - treemap, ranked tree and safe cleanup. Tauri v2 + Rust + React. (created 2026-12-18)
-- Contributing to open source across my 10 focus targets below - 6 merged upstream PRs so far, 15 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
+- Contributing to open source across my 10 focus targets below - 10 merged upstream PRs so far, 12 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
 - Building community editions of my own tools - 12 public projects, 9 with releases (below)
 <!-- CURRENTLY:END -->
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
@@ -26,11 +26,11 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 
 <!-- FOCUS-LIST:START -->
 1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-19
-2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 6 merged PRs upstream, 7 open upstream PRs; fork with 58 wave branches; upstream last pushed 2026-12-19
-3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; I lived through the Flash games era - live status: no PRs by me upstream yet; fork with 24 wave branches; upstream last pushed 2026-12-19
-4. [mksglu/context-mode](https://github.com/mksglu/context-mode) - daily driver; issue reports (the project takes issues, not PRs) - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-19
+2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 10 merged PRs upstream, 3 open upstream PRs; fork with 58 wave branches; upstream last pushed 2026-12-19
+3. [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) - Flash emulator; I lived through the Flash games era - live status: 1 open upstream PR; fork with 24 wave branches; upstream last pushed 2026-12-19
+4. [mksglu/context-mode](https://github.com/mksglu/context-mode) - daily driver; issue reports (the project takes issues, not PRs) - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-19
 5. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: 8 open upstream PRs; fork with 36 wave branches; upstream last pushed 2026-12-17
-6. [inertiajs/inertia-laravel-rust](https://github.com/inertiajs/inertia-laravel-rust) - my exact stack in Rust, alpha - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-04
+6. [inertiajs/inertia-laravel-rust](https://github.com/inertiajs/inertia-laravel-rust) - my exact stack in Rust, alpha - live status: no PRs by me upstream yet; fork with 5 wave branches; upstream last pushed 2026-12-04
 7. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-18
 8. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-13
 9. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: no PRs by me upstream yet; no fork yet; upstream last pushed 2026-12-19
@@ -42,8 +42,8 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 <!-- LIVE-CONTRIBUTIONS:START -->
 _Auto-updated 2026-12-19 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
-- Tokless (HoangP8/tokless): 6 merged PRs upstream; 7 open upstream PRs (#98, #97, #95, #94, #93, #92, #91) - pending review, not yet contributions; 58 wave branches on my fork - work in progress, not upstream contributions until merged
-- Ruffle (ruffle-rs/ruffle): 0 merged PRs upstream; no open upstream PRs; 24 wave branches on my fork - work in progress, not upstream contributions until merged
+- Tokless (HoangP8/tokless): 10 merged PRs upstream; 3 open upstream PRs (#95, #94, #93) - pending review, not yet contributions; 58 wave branches on my fork - work in progress, not upstream contributions until merged
+- Ruffle (ruffle-rs/ruffle): 0 merged PRs upstream; 1 open upstream PR (#25714) - pending review, not yet contributions; 24 wave branches on my fork - work in progress, not upstream contributions until merged
 - Flock (flock-php/flock): 0 merged PRs upstream; 8 open upstream PRs (#293, #292, #291, #290, #289, #288, #273, #267) - pending review, not yet contributions; 36 wave branches on my fork - work in progress, not upstream contributions until merged
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
@@ -122,7 +122,7 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/achievement-card-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/achievement-card-light.svg">
-  <img alt="Achievement hunt progress: Pull Shark 20/16, Starstruck 2/16, external merged PRs 6/100" src="assets/achievement-card-dark.svg" width="100%">
+  <img alt="Achievement hunt progress: Pull Shark 24/16, Starstruck 2/16, external merged PRs 10/100" src="assets/achievement-card-dark.svg" width="100%">
 </picture>
 
 <!-- Unlock log: badge, date, proof link. Baseline 2026-12-16. -->
@@ -130,7 +130,7 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <!-- ACHIEVEMENT-TABLE:START -->
 | Achievement | How to earn | Tiers | Status |
 | --- | --- | --- | --- |
-| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 20 / 128 to Silver |
+| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 24 / 128 to Silver |
 | Quickdraw | Close an issue or PR within 5 minutes | One-time | Unlocked |
 | Pair Extraordinaire | Co-authored commits on merged PRs | 1 / 10 / 24 / 48 | Hunting - 0/1 to Base |
 | Galaxy Brain | Accepted answers in repository Discussions | 2 / 8 / 16 / 32 | Hunting - 0/2 to Base |
@@ -141,8 +141,8 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <!-- ACHIEVEMENT-TABLE:END -->
 
 <!-- ACHIEVEMENT-SUMMARY:START -->
-- Unlocked so far: Pull Shark (Bronze - 20 merged PRs), Quickdraw
-- Closest next: Pull Shark - 20/128; Starstruck - 2/16; Pair Extraordinaire - 0/1
+- Unlocked so far: Pull Shark (Bronze - 24 merged PRs), Quickdraw
+- Closest next: Pull Shark - 24/128; Starstruck - 2/16; Pair Extraordinaire - 0/1
 <!-- ACHIEVEMENT-SUMMARY:END -->
 
 <picture>
@@ -184,11 +184,11 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 <!-- RECENT-ACTIVITY:START -->
 _Auto-updated 2026-12-19 from live GitHub data by the daily tracker workflow._
 
-- PR [flock-php/flock#273](https://github.com/flock-php/flock/pull/273) - fix(api): fall back to the loopback TCP listener when the daemon socket cannot be dialled (open, 2026-12-19)
 - PR [ruffle-rs/ruffle#25686](https://github.com/ruffle-rs/ruffle/pull/25686) - flv: Return an error for VP6 tags with an empty payload (closed, 2026-12-19)
-- PR [flock-php/flock#293](https://github.com/flock-php/flock/pull/293) - fix(supervisor): rotate service logs at 100 MB, delete rotated logs after 30 days, add ... (open, 2026-12-19)
-- PR [flock-php/flock#291](https://github.com/flock-php/flock/pull/291) - fix(cli): verify composer.phar against its published SHA-256 before installing (open, 2026-12-19)
-- PR [flock-php/flock#292](https://github.com/flock-php/flock/pull/292) - fix(dumps): replace the file atomically when List trims it (open, 2026-12-19)
+- PR [HoangP8/tokless#97](https://github.com/HoangP8/tokless/pull/97) - fix(util): make config writes atomic and symlink-safe (merged, 2026-12-19)
+- PR [MaskirovkaOtdel/ruffle#10](https://github.com/MaskirovkaOtdel/ruffle/pull/10) - avm2: Fix Matrix3D appendRotation with a zero axis and validate recompose quaternions (open, 2026-12-19)
+- PR [HoangP8/tokless#92](https://github.com/HoangP8/tokless/pull/92) - fix(init): exit non-zero on install failures and persist selection on partial failure (merged, 2026-12-19)
+- PR [HoangP8/tokless#91](https://github.com/HoangP8/tokless/pull/91) - fix(toml): handle CRLF, indented headers and child tables in config helpers (merged, 2026-12-19)
 - Issue [flock-php/flock#285](https://github.com/flock-php/flock/issues/285) - Service logs under the data directory grow without bound - no rotation or size cap (open, 2026-12-19)
 - Issue [flock-php/flock#286](https://github.com/flock-php/flock/issues/286) - dumps List trim rewrites dumps.jsonl in place and can drop dumps appended at the same m... (open, 2026-12-19)
 - Issue [flock-php/flock#283](https://github.com/flock-php/flock/issues/283) - install downloads composer.phar without verifying it (open, 2026-12-19)
