@@ -336,7 +336,7 @@ function tableRows(s, manual, finishing = 0) {
 
 const CONTRIB_TARGETS = [
 	{ label: "Tokless", upstream: "HoangP8/tokless", fork: "tokless" },
-	{ label: "Ruffle", upstream: "ruffle-rs/ruffle", fork: "ruffle" },
+	{ label: "Inertia Rust", upstream: "inertiajs/inertia-laravel-rust", fork: "inertia-laravel-rust" },
 	{ label: "Flock", upstream: "flock-php/flock", fork: "flock" },
 ];
 
@@ -386,7 +386,7 @@ async function ownReleaseLine(repo) {
 const FOCUS_TARGETS = [
 	{ upstream: "anomalyco/opencode", note: "flagship daily driver; Windows, environment, and docs issues" },
 	{ upstream: "HoangP8/tokless", note: "daily driver" },
-	{ upstream: "ruffle-rs/ruffle", note: "Flash emulator; I lived through the Flash games era" },
+	{ upstream: "tinyauthapp/tinyauth", note: "tiny OIDC auth server in Go; new focus target, scout starting, nothing upstream yet" },
 	{ upstream: "mksglu/context-mode", note: "daily driver; issue reports (the project takes issues, not PRs)" },
 	{ upstream: "flock-php/flock", note: "Laravel dev environment" },
 	{ upstream: "inertiajs/inertia-laravel-rust", note: "my exact stack in Rust, alpha" },
