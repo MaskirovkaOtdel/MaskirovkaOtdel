@@ -53,7 +53,7 @@ _Auto-updated 2026-12-20 from live GitHub data by the daily tracker workflow. Me
 
 I audited [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) end to end: **154 verified bugs**, every one real - checked in code, many against actual Flash Player output. 27 fix branches on [my fork](https://github.com/MaskirovkaOtdel/ruffle), test gates green. 13 PRs went upstream, labelled and disclosed exactly as their AI policy requires.
 
-That label is not exotic there. Right now **115 open PRs on Ruffle carry the `llm` label, and 106 llm-labelled PRs have been merged**, including PRs by the project's own collaborators. AI assistance was never the disqualifier. Being me was.
+That label is not exotic there. Right now **115 open PRs on Ruffle, across all authors, carry the `llm` label, and 106 llm-labelled PRs have been merged**, including PRs by the project's own collaborators. AI assistance was never the disqualifier. Being me was.
 
 There was no discussion first. 11 of my PRs were closed inside three minutes with one identical, generic AI-policy comment pasted into each - no reference to the code, no question I could answer, no time to respond. The only technical feedback any of them ever got, from a collaborator on [#25686](https://github.com/ruffle-rs/ruffle/pull/25686): the changes were ok.
 
