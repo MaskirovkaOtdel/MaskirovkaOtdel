@@ -336,7 +336,6 @@ function tableRows(s, manual, finishing = 0) {
 
 const CONTRIB_TARGETS = [
 	{ label: "Tokless", upstream: "HoangP8/tokless", fork: "tokless" },
-	{ label: "Inertia Rust", upstream: "inertiajs/inertia-laravel-rust", fork: "inertia-laravel-rust" },
 	{ label: "Flock", upstream: "flock-php/flock", fork: "flock" },
 ];
 
@@ -386,14 +385,11 @@ async function ownReleaseLine(repo) {
 const FOCUS_TARGETS = [
 	{ upstream: "anomalyco/opencode", note: "flagship daily driver; Windows, environment, and docs issues" },
 	{ upstream: "HoangP8/tokless", note: "daily driver" },
-	{ upstream: "tinyauthapp/tinyauth", note: "tiny OIDC auth server in Go; new focus target, scout starting, nothing upstream yet" },
-	{ upstream: "mksglu/context-mode", note: "daily driver; issue reports (the project takes issues, not PRs)" },
+	{ upstream: "tinyauthapp/tinyauth", note: "tiny OIDC auth server in Go" },
 	{ upstream: "flock-php/flock", note: "Laravel dev environment" },
-	{ upstream: "inertiajs/inertia-laravel-rust", note: "my exact stack in Rust, alpha" },
 	{ upstream: "laravel/rust-framework", note: "Laravel patterns in Rust (upstream does not accept outside PRs yet)" },
 	{ upstream: "lissy93/web-check", note: "TypeScript full-stack and cyber crossover" },
 	{ upstream: "sqlfluff/sqlfluff", note: "SQL linting, well-run project" },
-	{ upstream: "anomalyco/models.dev", note: "model/provider data lane alongside OpenCode" },
 ];
 
 async function focusList() {
