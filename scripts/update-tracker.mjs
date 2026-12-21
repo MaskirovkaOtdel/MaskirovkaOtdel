@@ -16,7 +16,7 @@
 // assets/tracker-manual.json and are preserved verbatim. Edit that file
 // by hand when they move.
 
-import { readFile, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile } from "node:fs/promises";
 
 const USER = "MaskirovkaOtdel";
 const API = "https://api.github.com";
@@ -390,6 +390,9 @@ const FOCUS_TARGETS = [
 	{ upstream: "laravel/rust-framework", note: "Laravel patterns in Rust (upstream does not accept outside PRs yet)" },
 	{ upstream: "lissy93/web-check", note: "TypeScript full-stack and cyber crossover" },
 	{ upstream: "sqlfluff/sqlfluff", note: "SQL linting, well-run project" },
+	{ upstream: "astral-sh/uv", note: "Python package manager written in Rust; daily driver" },
+	{ upstream: "filamentphp/filament", note: "Laravel admin panel; the stack I ship" },
+	{ upstream: "biomejs/biome", note: "Rust/TypeScript toolchain; daily driver" },
 ];
 
 async function focusList() {
@@ -614,8 +617,23 @@ function achievementSummary(s, manual) {
 // otherwise open/closed as reported - never guessed.
 
 async function recentActivityBlock(today, ownRepos) {
-	const prs = await searchRecent(`author:${USER} is:pr`, 5);
-	const issues = await searchRecent(`author:${USER} is:issue`, 3);
+	// v2 filter: only activity on active focus targets counts as profile
+	// activity. PRs and issues on finished programmes (for example
+	// models.dev or context-mode) no longer appear here; own-repo
+	// releases always count. The PR/issue lines are capped at 5 total,
+	// newest first across both kinds.
+	const focusRepos = new Set(FOCUS_TARGETS.map((t) => t.upstream));
+	const prs = await searchRecent(`author:${USER} is:pr`, 20);
+	const issues = await searchRecent(`author:${USER} is:issue`, 20);
+	const activity = [
+		...prs.items.map((item) => ({ kind: "pr", item })),
+		...issues.items.map((item) => ({ kind: "issue", item })),
+	]
+		.filter(({ item }) => focusRepos.has(repoOf(item)))
+		.sort((a, b) =>
+			(b.item.updated_at ?? "").localeCompare(a.item.updated_at ?? ""),
+		)
+		.slice(0, 5);
 	const releases = [];
 	for (const repo of ownRepos) {
 		if (repo.name === USER) continue;
@@ -637,22 +655,23 @@ async function recentActivityBlock(today, ownRepos) {
 		`_Auto-updated ${today} from live GitHub data by the daily tracker workflow._`,
 		``,
 	];
-	for (const item of prs.items) {
-		const state = item.pull_request?.merged_at
-			? "merged"
-			: item.state === "open"
-				? "open"
-				: "closed";
-		const date = (item.pull_request?.merged_at ?? item.updated_at ?? "").slice(0, 10);
-		lines.push(
-			`- PR [${repoOf(item)}#${item.number}](${item.html_url}) - ${cleanTitle(item.title)} (${state}, ${date})`,
-		);
-	}
-	for (const item of issues.items) {
-		const date = (item.updated_at ?? "").slice(0, 10);
-		lines.push(
-			`- Issue [${repoOf(item)}#${item.number}](${item.html_url}) - ${cleanTitle(item.title)} (${item.state}, ${date})`,
-		);
+	for (const { kind, item } of activity) {
+		if (kind === "pr") {
+			const state = item.pull_request?.merged_at
+				? "merged"
+				: item.state === "open"
+					? "open"
+					: "closed";
+			const date = (item.pull_request?.merged_at ?? item.updated_at ?? "").slice(0, 10);
+			lines.push(
+				`- PR [${repoOf(item)}#${item.number}](${item.html_url}) - ${cleanTitle(item.title)} (${state}, ${date})`,
+			);
+		} else {
+			const date = (item.updated_at ?? "").slice(0, 10);
+			lines.push(
+				`- Issue [${repoOf(item)}#${item.number}](${item.html_url}) - ${cleanTitle(item.title)} (${item.state}, ${date})`,
+			);
+		}
 	}
 	for (const r of releases.slice(0, 3)) {
 		lines.push(
@@ -660,6 +679,62 @@ async function recentActivityBlock(today, ownRepos) {
 		);
 	}
 	return { text: lines.join("\n"), releasesTotal: releases.length };
+}
+
+// --- pre-commit validation (v2) ---
+// Runs on the fully regenerated README string BEFORE it is written to
+// disk. The workflow commits whatever the script leaves in the working
+// tree, so throwing here is what stops a bad README from being
+// committed: marker pairs, the hyphens-only rule, and local asset
+// references are all checked, and any violation fails the run.
+
+const MARKER_PAIRS = [
+	"CURRENTLY",
+	"FOCUS-LIST",
+	"LIVE-CONTRIBUTIONS",
+	"OWN-PROJECTS",
+	"ACHIEVEMENT-TABLE",
+	"ACHIEVEMENT-SUMMARY",
+	"RECENT-ACTIVITY",
+];
+
+async function validateReadme(text) {
+	const problems = [];
+	for (const name of MARKER_PAIRS) {
+		const startCount = text.split(`<!-- ${name}:START -->`).length - 1;
+		const endCount = text.split(`<!-- ${name}:END -->`).length - 1;
+		if (startCount !== 1 || endCount !== 1) {
+			problems.push(
+				`marker pair ${name}: found ${startCount} START and ${endCount} END, expected exactly 1 each`,
+			);
+		}
+	}
+	const emDashCount = (text.match(/\u2014/g) ?? []).length;
+	if (emDashCount > 0) {
+		problems.push(`found ${emDashCount} em dash(es); profile rule is hyphens only`);
+	}
+	const assetRefs = new Set();
+	for (const m of text.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
+		for (const ref of m[1].split(",")) {
+			const path = ref.trim().split(/\s+/)[0];
+			if (path.startsWith("assets/")) assetRefs.add(path);
+		}
+	}
+	for (const ref of assetRefs) {
+		try {
+			await access(ref);
+		} catch {
+			problems.push(`local asset reference does not exist: ${ref}`);
+		}
+	}
+	if (problems.length > 0) {
+		throw new Error(
+			`pre-commit validation failed, README not written:\n- ${problems.join("\n- ")}`,
+		);
+	}
+	console.log(
+		`pre-commit validation passed: ${MARKER_PAIRS.length} marker pairs, 0 em dashes, ${assetRefs.size} local assets present`,
+	);
 }
 
 // --- gather ---
@@ -811,6 +886,7 @@ readme = readme.replace(
 	new RegExp(`${ownStart}[\\s\\S]*?${ownEnd}`),
 	`${ownStart}\n${await ownProjectsBlock(today, own)}\n${ownEnd}`,
 );
+await validateReadme(readme);
 await writeFile("README.md", readme);
 
 console.log(JSON.stringify({ ...stats, today }));
