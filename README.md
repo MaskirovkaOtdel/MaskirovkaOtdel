@@ -15,26 +15,23 @@ _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow._
 
 - Latest ship: [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Newest project: [TesseraDisk](https://github.com/MaskirovkaOtdel/TesseraDisk) - Fast, cross-platform disk space analyzer - treemap, ranked tree and safe cleanup. Tauri v2 + Rust + React. (created 2026-12-18)
-- Contributing to open source across my 10 focus targets below - 19 merged upstream PRs so far, 21 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
+- Contributing to open source across my 7 focus targets below - 19 merged upstream PRs so far, 16 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
 - Building community editions of my own tools - 12 public projects, 9 with releases (below)
 <!-- CURRENTLY:END -->
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
 
 ## Open-source focus
 
-My current 10 contribution targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming.
+Seven active targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming. Programmes I have taken end to end have moved to Finished contribution programmes below.
 
 <!-- FOCUS-LIST:START -->
 1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: no PRs by me upstream yet; fork with 13 wave branches; upstream last pushed 2026-12-21
 2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream, 5 open upstream PRs; fork with 60 wave branches; upstream last pushed 2026-12-21
-3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go; new focus target, scout starting, nothing upstream yet - live status: no PRs by me upstream yet; fork with 82 wave branches; upstream last pushed 2026-12-21
-4. [mksglu/context-mode](https://github.com/mksglu/context-mode) - daily driver; issue reports (the project takes issues, not PRs) - live status: no PRs by me upstream yet; fork with 41 wave branches; upstream last pushed 2026-12-21
-5. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: 11 open upstream PRs; fork with 39 wave branches; upstream last pushed 2026-12-17
-6. [inertiajs/inertia-laravel-rust](https://github.com/inertiajs/inertia-laravel-rust) - my exact stack in Rust, alpha - live status: no PRs by me upstream yet; fork with 33 wave branches; upstream last pushed 2026-12-04
-7. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-18
-8. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: no PRs by me upstream yet; fork with 61 wave branches; upstream last pushed 2026-12-13
-9. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: no PRs by me upstream yet; fork with 55 wave branches; upstream last pushed 2026-12-21
-10. [anomalyco/models.dev](https://github.com/anomalyco/models.dev) - model/provider data lane alongside OpenCode - live status: 5 open upstream PRs; fork with 6 wave branches; upstream last pushed 2026-12-21
+3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: no PRs by me upstream yet; fork with 82 wave branches; upstream last pushed 2026-12-21
+4. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: 11 open upstream PRs; fork with 39 wave branches; upstream last pushed 2026-12-17
+5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-18
+6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: no PRs by me upstream yet; fork with 61 wave branches; upstream last pushed 2026-12-13
+7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: no PRs by me upstream yet; fork with 55 wave branches; upstream last pushed 2026-12-21
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
@@ -43,11 +40,21 @@ My current 10 contribution targets - tools I actually use, plus the stack I ship
 _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
 - Tokless (HoangP8/tokless): 19 merged PRs upstream; 5 open upstream PRs (#119, #118, #117, #116, #115) - pending review, not yet contributions; 60 wave branches on my fork - work in progress, not upstream contributions until merged
-- Inertia Rust (inertiajs/inertia-laravel-rust): 0 merged PRs upstream; no open upstream PRs; 33 wave branches on my fork - work in progress, not upstream contributions until merged
 - Flock (flock-php/flock): 0 merged PRs upstream; 11 open upstream PRs (#296, #295, #294, #293, #292, #291, #290, #289, #288, #273, #267) - pending review, not yet contributions; 39 wave branches on my fork - work in progress, not upstream contributions until merged
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
 <!-- LIVE-CONTRIBUTIONS:END -->
+
+---
+
+## Finished contribution programmes
+
+Programmes I have taken end to end: full codebase audit, fixes built and gated on my forks, filings made upstream. The forks keep the remaining work, listed here so nothing is lost.
+
+- **models.dev** - audit exhausted. 5 PRs and 8 issues open upstream, claims standing on 5 issues. Nothing left unfiled: every fork branch either backs an open PR or was covered by an upstream change.
+- **context-mode** - programme complete. 30 findings filed as issues #1579-#1608 (the maintainer fixed the set), plus a second round #1611-#1615 and #1622 with evidence comments. The repo takes issues only, so my 41 fork branches stay on the fork by design. 8 further write-ups are finished and held, not filed.
+- **Ruffle** - parked. 13 PRs opened upstream, all closed under the project's AI policy, none merged. 27 fix branches and about 140 further verified findings stay on my fork. The full record is the field note below.
+- **inertia-laravel-rust** - blocked, not abandoned. 33 gated fix branches ready on my fork, but the repo limits both PRs and issues to collaborators, so nothing can be sent from outside. An outreach note is written and ready to send if that ever opens up.
 
 ## Field note: Ruffle
 
@@ -69,6 +76,8 @@ Then came the goalpost, moving on an hourly schedule:
 And that is where I stopped: at 27 branches. The remaining 120-plus findings from the catalogue were never built, because building them for an audience that had already decided not to listen would have been pointless. They are documented, verified, and waiting. If meaningful communication ever happens - a review on the merits, a straight answer that stays answered - I am open to picking the work back up. The fork is not going anywhere.
 
 Contributors, price this in: at Ruffle, the rules are enforced selectively, you will be investigated before you are reviewed, and the finish line moves when you reach it. My fixes are still on my fork, for anyone willing to judge them on their merits.
+
+---
 
 ## Selected projects
 
@@ -108,6 +117,8 @@ _Auto-updated 2026-12-21 from the Releases API by the daily tracker workflow._
 - [CardPulse](https://github.com/MaskirovkaOtdel/CardPulse): latest release community-edition-v1.0.0 (2026-09-24)
 <!-- OWN-PROJECTS:END -->
 
+---
+
 ## Agnostic by design
 
 I don't lock into a single language or ecosystem - I pick the tool that fits the problem and build with everything, for everything. The wall is intentional; the tiers are the honest part.
@@ -135,6 +146,8 @@ Java · Kotlin · Ruby · Swift · Assembly · Svelte/SvelteKit · SolidJS · Bo
 </details>
 
 **Domains:** web platforms · developer tools · systems software · cybersecurity · game development · local AI / agent tooling · hardware
+
+---
 
 ## Achievement hunt
 
@@ -174,6 +187,8 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 
 Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleeve, Open Sourcerer) are not huntable.
 
+---
+
 ## By the numbers
 
 <picture>
@@ -200,6 +215,8 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
   <img alt="Contribution graph snake" src="https://raw.githubusercontent.com/MaskirovkaOtdel/MaskirovkaOtdel/output/github-contribution-grid-snake.svg" width="100%">
 </picture>
 
+---
+
 ## Recent activity
 
 <!-- RECENT-ACTIVITY:START -->
@@ -217,6 +234,8 @@ _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow._
 - Release [TesseraDisk tesseradisk-v0.3.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.3.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.2.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.2.0) (2026-12-18)
 <!-- RECENT-ACTIVITY:END -->
+
+---
 
 ## Connect
 
