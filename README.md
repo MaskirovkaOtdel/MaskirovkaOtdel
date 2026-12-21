@@ -15,7 +15,7 @@ _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow._
 
 - Latest ship: [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Newest project: [TesseraDisk](https://github.com/MaskirovkaOtdel/TesseraDisk) - Fast, cross-platform disk space analyzer - treemap, ranked tree and safe cleanup. Tauri v2 + Rust + React. (created 2026-12-18)
-- Contributing to open source across my 7 focus targets below - 19 merged upstream PRs so far, 16 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
+- Contributing to open source across my 7 focus targets below - 19 merged upstream PRs so far, 41 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
 - Building community editions of my own tools - 12 public projects, 9 with releases (below)
 <!-- CURRENTLY:END -->
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
@@ -25,13 +25,13 @@ _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow._
 Seven active targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming. Programmes I have taken end to end have moved to Finished contribution programmes below.
 
 <!-- FOCUS-LIST:START -->
-1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: no PRs by me upstream yet; fork with 13 wave branches; upstream last pushed 2026-12-21
-2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream, 5 open upstream PRs; fork with 60 wave branches; upstream last pushed 2026-12-21
-3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: no PRs by me upstream yet; fork with 82 wave branches; upstream last pushed 2026-12-21
+1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 20 wave branches; upstream last pushed 2026-12-21
+2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream, 12 open upstream PRs; fork with 60 wave branches; upstream last pushed 2026-12-21
+3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 12 open upstream PRs; fork with 99 wave branches; upstream last pushed 2026-12-21
 4. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: 11 open upstream PRs; fork with 39 wave branches; upstream last pushed 2026-12-17
-5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-18
-6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: no PRs by me upstream yet; fork with 61 wave branches; upstream last pushed 2026-12-13
-7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: no PRs by me upstream yet; fork with 55 wave branches; upstream last pushed 2026-12-21
+5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 5 wave branches; upstream last pushed 2026-12-18
+6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: no PRs by me upstream yet; fork with 64 wave branches; upstream last pushed 2026-12-13
+7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 3 open upstream PRs; fork with 55 wave branches; upstream last pushed 2026-12-21
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
@@ -39,7 +39,7 @@ Seven active targets - tools I actually use, plus the stack I ship. Real merged 
 <!-- LIVE-CONTRIBUTIONS:START -->
 _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
-- Tokless (HoangP8/tokless): 19 merged PRs upstream; 5 open upstream PRs (#119, #118, #117, #116, #115) - pending review, not yet contributions; 60 wave branches on my fork - work in progress, not upstream contributions until merged
+- Tokless (HoangP8/tokless): 19 merged PRs upstream; 12 open upstream PRs (#132, #131, #130, #129, #128, #127, #126, #125, #124, #123, #122, #121) - pending review, not yet contributions; 60 wave branches on my fork - work in progress, not upstream contributions until merged
 - Flock (flock-php/flock): 0 merged PRs upstream; 11 open upstream PRs (#296, #295, #294, #293, #292, #291, #290, #289, #288, #273, #267) - pending review, not yet contributions; 39 wave branches on my fork - work in progress, not upstream contributions until merged
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
@@ -222,14 +222,14 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 <!-- RECENT-ACTIVITY:START -->
 _Auto-updated 2026-12-21 from live GitHub data by the daily tracker workflow._
 
-- PR [anomalyco/models.dev#17463](https://github.com/anomalyco/models.dev/pull/17463) - feat(saygm): add gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts (open, 2026-12-21)
-- PR [HoangP8/tokless#119](https://github.com/HoangP8/tokless/pull/119) - fix(util): fix TOML escaping, top-key round-trip and CRLF detection found by fuzzing (open, 2026-12-21)
-- PR [HoangP8/tokless#118](https://github.com/HoangP8/tokless/pull/118) - fix(toml): upsert blocks into quoted, inline, array and multi-line config shapes (open, 2026-12-21)
-- PR [HoangP8/tokless#117](https://github.com/HoangP8/tokless/pull/117) - docs: correct Context Mode tool counts and assorted README/CONTRIBUTING details (open, 2026-12-21)
-- PR [HoangP8/tokless#116](https://github.com/HoangP8/tokless/pull/116) - test(util): cover BYOK registry and tar extraction guards (open, 2026-12-21)
-- Issue [mksglu/context-mode#1615](https://github.com/mksglu/context-mode/issues/1615) - doctor/setup: a FAIL from a read-only gate (gemini, pi, vscode, zcode) prints "Fix: con... (open, 2026-12-21)
-- Issue [mksglu/context-mode#1614](https://github.com/mksglu/context-mode/issues/1614) - Every MCP tool reply waits on the journal writer append, which has no timeout - a stall... (open, 2026-12-21)
-- Issue [mksglu/context-mode#1613](https://github.com/mksglu/context-mode/issues/1613) - run.mjs wrapper: fixed 600 s timeout and an AbortSignal nothing can abort, no output un... (open, 2026-12-21)
+- PR [tinyauthapp/tinyauth#1301](https://github.com/tinyauthapp/tinyauth/pull/1301) - fix(service): evaluate user allow list when block list does not match (open, 2026-12-21)
+- PR [HoangP8/tokless#119](https://github.com/HoangP8/tokless/pull/119) - fix(util): fix TOML escaping, top-key round-trip and CRLF detection found by fuzzing (closed, 2026-12-21)
+- PR [HoangP8/tokless#118](https://github.com/HoangP8/tokless/pull/118) - fix(toml): upsert blocks into quoted, inline, array and multi-line config shapes (closed, 2026-12-21)
+- PR [HoangP8/tokless#117](https://github.com/HoangP8/tokless/pull/117) - docs: correct Context Mode tool counts and assorted README/CONTRIBUTING details (closed, 2026-12-21)
+- PR [HoangP8/tokless#116](https://github.com/HoangP8/tokless/pull/116) - test(util): cover BYOK registry and tar extraction guards (closed, 2026-12-21)
+- Issue [anomalyco/opencode#74427](https://github.com/anomalyco/opencode/issues/74427) - PTY sessions with custom args do not get a login shell (open, 2026-12-21)
+- Issue [mksglu/context-mode#1622](https://github.com/mksglu/context-mode/issues/1622) - setup: claude and pi have no HOST_BROKEN entry, so a broken npm install FAILs instead o... (open, 2026-12-21)
+- Issue [anomalyco/opencode#74436](https://github.com/anomalyco/opencode/issues/74436) - Side-by-side install validates one path and installs to another (Windows) (closed, 2026-12-21)
 - Release [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.3.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.3.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.2.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.2.0) (2026-12-18)
