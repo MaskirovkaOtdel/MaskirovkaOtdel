@@ -44,8 +44,6 @@ _Auto-updated 2026-12-22 from live GitHub data by the daily tracker workflow. Me
 
 - Tokless (HoangP8/tokless): 19 merged PRs upstream; no open upstream PRs; 62 wave branches on my fork - work in progress, not upstream contributions until merged
 - Flock (flock-php/flock): 0 merged PRs upstream; 11 open upstream PRs (#296, #295, #294, #293, #292, #291, #290, #289, #288, #273, #267) - pending review, not yet contributions; 39 wave branches on my fork - work in progress, not upstream contributions until merged
-- WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
-- ToolLocker: repo not created yet
 <!-- LIVE-CONTRIBUTIONS:END -->
 
 ---

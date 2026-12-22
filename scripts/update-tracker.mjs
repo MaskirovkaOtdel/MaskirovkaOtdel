@@ -508,15 +508,14 @@ async function liveBlock(today, byUpstream = {}) {
 		];
 		lines.push(`- ${t.label} (${t.upstream}): ${parts.join("; ")}`);
 	}
-	const releases = [];
-	for (const repo of ["WarrantyLocker", "ToolLocker"]) {
-		releases.push(await ownReleaseLine(repo));
-	}
+	// Own-project releases (WarrantyLocker, ToolLocker) do NOT belong in
+	// this block: it is upstream contributions only, and those lines are
+	// already generated in the OWN-PROJECTS block by ownProjectsBlock.
+	// Removed 2026-12-22 at Thodoris's direction.
 	return [
 		`_Auto-updated ${today} from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._`,
 		``,
 		...lines,
-		...releases,
 	].join("\n");
 }
 
