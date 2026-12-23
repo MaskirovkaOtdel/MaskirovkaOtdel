@@ -33,8 +33,8 @@ Ten active targets - tools I actually use, plus the stack I ship. Real merged wo
 6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: 2 open upstream PRs; fork with 72 wave branches; upstream last pushed 2026-12-23
 7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 55 wave branches; upstream last pushed 2026-12-23
 8. [astral-sh/uv](https://github.com/astral-sh/uv) - Python package manager written in Rust; daily driver - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-23
-9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: no PRs by me upstream yet; fork with 1 wave branch; upstream last pushed 2026-12-22
-10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 9 wave branches; upstream last pushed 2026-12-22
+9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: no PRs by me upstream yet; fork with 1 wave branch; upstream last pushed 2026-12-23
+10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 9 wave branches; upstream last pushed 2026-12-23
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
@@ -191,11 +191,11 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 <!-- RECENT-ACTIVITY:START -->
 _Auto-updated 2026-12-23 from live GitHub data by the daily tracker workflow._
 
+- PR [sqlfluff/sqlfluff#9592](https://github.com/sqlfluff/sqlfluff/pull/9592) - Raise a clear error when a file cannot be decoded (open, 2026-12-23)
 - Issue [anomalyco/opencode#74388](https://github.com/anomalyco/opencode/issues/74388) - DateTimeUtcFromMillis crashes on out-of-range timestamps (closed, 2026-12-23)
 - Issue [anomalyco/opencode#74425](https://github.com/anomalyco/opencode/issues/74425) - Default shell is cached forever, so terminals keep spawning a shell that no longer exists (closed, 2026-12-23)
 - Issue [anomalyco/opencode#74427](https://github.com/anomalyco/opencode/issues/74427) - PTY sessions with custom args do not get a login shell (open, 2026-12-23)
 - Issue [flock-php/flock#285](https://github.com/flock-php/flock/issues/285) - Service logs under the data directory grow without bound - no rotation or size cap (open, 2026-12-23)
-- Issue [flock-php/flock#284](https://github.com/flock-php/flock/issues/284) - WordPress template archive is downloaded with an empty checksum (open, 2026-12-23)
 - Release [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.3.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.3.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.2.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.2.0) (2026-12-18)
