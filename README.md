@@ -11,11 +11,11 @@ I build developer tools, media platforms, and systems software - and I care abou
 ## Currently
 
 <!-- CURRENTLY:START -->
-_Auto-updated 2026-12-22 from live GitHub data by the daily tracker workflow._
+_Auto-updated 2026-12-23 from live GitHub data by the daily tracker workflow._
 
 - Latest ship: [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Newest project: [TesseraDisk](https://github.com/MaskirovkaOtdel/TesseraDisk) - Fast, cross-platform disk space analyzer - treemap, ranked tree and safe cleanup. Tauri v2 + Rust + React. (created 2026-12-18)
-- Contributing to open source across my 10 focus targets below - 21 merged upstream PRs so far, 28 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
+- Contributing to open source across my 10 focus targets below - 21 merged upstream PRs so far, 17 open upstream PRs in review; live per-target status under Open-source focus is auto-updated daily from GitHub data
 - Building community editions of my own tools - 12 public projects, 9 with releases (below)
 <!-- CURRENTLY:END -->
 - Hardware enthusiast: performance, efficiency, and value-for-money, in that order depending on the day
@@ -25,25 +25,25 @@ _Auto-updated 2026-12-22 from live GitHub data by the daily tracker workflow._
 Ten active targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming. Programmes I have taken end to end have moved to Finished contribution programmes below.
 
 <!-- FOCUS-LIST:START -->
-1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 23 wave branches; upstream last pushed 2026-12-22
-2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream; fork with 62 wave branches; upstream last pushed 2026-12-22
-3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 11 open upstream PRs; fork with 100 wave branches; upstream last pushed 2026-12-22
-4. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: 11 open upstream PRs; fork with 39 wave branches; upstream last pushed 2026-12-17
-5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 49 wave branches; upstream last pushed 2026-12-22
-6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: 2 open upstream PRs; fork with 72 wave branches; upstream last pushed 2026-12-21
-7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 55 wave branches; upstream last pushed 2026-12-22
-8. [astral-sh/uv](https://github.com/astral-sh/uv) - Python package manager written in Rust; daily driver - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-22
-9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-22
-10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 9 wave branches; upstream last pushed 2026-12-21
+1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 23 wave branches; upstream last pushed 2026-12-23
+2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream; fork with 64 wave branches; upstream last pushed 2026-12-23
+3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 11 open upstream PRs; fork with 100 wave branches; upstream last pushed 2026-12-23
+4. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: no PRs by me upstream yet; fork with 39 wave branches; upstream last pushed 2026-12-17
+5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 49 wave branches; upstream last pushed 2026-12-23
+6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: 2 open upstream PRs; fork with 72 wave branches; upstream last pushed 2026-12-23
+7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 55 wave branches; upstream last pushed 2026-12-23
+8. [astral-sh/uv](https://github.com/astral-sh/uv) - Python package manager written in Rust; daily driver - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-23
+9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: no PRs by me upstream yet; fork with 1 wave branch; upstream last pushed 2026-12-22
+10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 9 wave branches; upstream last pushed 2026-12-22
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
 
 <!-- LIVE-CONTRIBUTIONS:START -->
-_Auto-updated 2026-12-22 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
+_Auto-updated 2026-12-23 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
-- Tokless (HoangP8/tokless): 19 merged PRs upstream; no open upstream PRs; 62 wave branches on my fork - work in progress, not upstream contributions until merged
-- Flock (flock-php/flock): 0 merged PRs upstream; 11 open upstream PRs (#296, #295, #294, #293, #292, #291, #290, #289, #288, #273, #267) - pending review, not yet contributions; 39 wave branches on my fork - work in progress, not upstream contributions until merged
+- Tokless (HoangP8/tokless): 19 merged PRs upstream; no open upstream PRs; 64 wave branches on my fork - work in progress, not upstream contributions until merged
+- Flock (flock-php/flock): 0 merged PRs upstream; no open upstream PRs; 39 wave branches on my fork - work in progress, not upstream contributions until merged
 <!-- LIVE-CONTRIBUTIONS:END -->
 
 ---
@@ -72,7 +72,7 @@ _Auto-updated 2026-12-22 from live GitHub data by the daily tracker workflow. Me
 ### Own projects - latest releases
 
 <!-- OWN-PROJECTS:START -->
-_Auto-updated 2026-12-22 from the Releases API by the daily tracker workflow._
+_Auto-updated 2026-12-23 from the Releases API by the daily tracker workflow._
 
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
@@ -189,13 +189,13 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 ## Recent activity
 
 <!-- RECENT-ACTIVITY:START -->
-_Auto-updated 2026-12-22 from live GitHub data by the daily tracker workflow._
+_Auto-updated 2026-12-23 from live GitHub data by the daily tracker workflow._
 
-- Issue [anomalyco/opencode#74390](https://github.com/anomalyco/opencode/issues/74390) - A failed provider package load is cached forever (closed, 2026-12-22)
-- Issue [anomalyco/opencode#74418](https://github.com/anomalyco/opencode/issues/74418) - scanTools treats local tools bindings in switch statements and static blocks as global ... (closed, 2026-12-22)
-- PR [lissy93/web-check#401](https://github.com/lissy93/web-check/pull/401) - fix(middleware): cancel in-flight fetches when a request times out (A-M1) (closed, 2026-12-21)
-- Issue [lissy93/web-check#399](https://github.com/lissy93/web-check/issues/399) - Asking first: would you be open to a set of small bug-fix PRs? (AI-assisted, disclosed) (closed, 2026-12-21)
-- Issue [anomalyco/opencode#74422](https://github.com/anomalyco/opencode/issues/74422) - Empty enum in a tool schema generates an invalid TypeScript signature (closed, 2026-12-21)
+- Issue [anomalyco/opencode#74388](https://github.com/anomalyco/opencode/issues/74388) - DateTimeUtcFromMillis crashes on out-of-range timestamps (closed, 2026-12-23)
+- Issue [anomalyco/opencode#74425](https://github.com/anomalyco/opencode/issues/74425) - Default shell is cached forever, so terminals keep spawning a shell that no longer exists (closed, 2026-12-23)
+- Issue [anomalyco/opencode#74427](https://github.com/anomalyco/opencode/issues/74427) - PTY sessions with custom args do not get a login shell (open, 2026-12-23)
+- Issue [flock-php/flock#285](https://github.com/flock-php/flock/issues/285) - Service logs under the data directory grow without bound - no rotation or size cap (open, 2026-12-23)
+- Issue [flock-php/flock#284](https://github.com/flock-php/flock/issues/284) - WordPress template archive is downloaded with an empty checksum (open, 2026-12-23)
 - Release [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.3.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.3.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.2.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.2.0) (2026-12-18)
