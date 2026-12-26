@@ -11,7 +11,7 @@ I build developer tools, media platforms, and systems software - and I care abou
 ## Currently
 
 <!-- CURRENTLY:START -->
-_Auto-updated 2026-12-25 from live GitHub data by the daily tracker workflow._
+_Auto-updated 2026-12-26 from live GitHub data by the daily tracker workflow._
 
 - Latest ship: [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Newest project: [TesseraDisk](https://github.com/MaskirovkaOtdel/TesseraDisk) - Fast, cross-platform disk space analyzer - treemap, ranked tree and safe cleanup. Tauri v2 + Rust + React. (created 2026-12-18)
@@ -25,22 +25,22 @@ _Auto-updated 2026-12-25 from live GitHub data by the daily tracker workflow._
 Ten active targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming. Programmes I have taken end to end have moved to Finished contribution programmes below.
 
 <!-- FOCUS-LIST:START -->
-1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 24 wave branches; upstream last pushed 2026-12-25
-2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream; fork with 64 wave branches; upstream last pushed 2026-12-25
-3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 11 open upstream PRs; fork with 100 wave branches; upstream last pushed 2026-12-25
+1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 24 wave branches; upstream last pushed 2026-12-26
+2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream; fork with 64 wave branches; upstream last pushed 2026-12-26
+3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 11 open upstream PRs; fork with 100 wave branches; upstream last pushed 2026-12-26
 4. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: no PRs by me upstream yet; fork with 40 wave branches; upstream last pushed 2026-12-17
-5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 71 wave branches; upstream last pushed 2026-12-25
+5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 91 wave branches; upstream last pushed 2026-12-26
 6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: 2 open upstream PRs; fork with 72 wave branches; upstream last pushed 2026-12-23
-7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 57 wave branches; upstream last pushed 2026-12-25
+7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 57 wave branches; upstream last pushed 2026-12-26
 8. [astral-sh/uv](https://github.com/astral-sh/uv) - Python package manager written in Rust; daily driver - live status: no PRs by me upstream yet; fork with 0 wave branches; upstream last pushed 2026-12-24
 9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: 1 open upstream PR; fork with 3 wave branches; upstream last pushed 2026-12-25
-10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 9 wave branches; upstream last pushed 2026-12-25
+10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 9 wave branches; upstream last pushed 2026-12-26
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
 
 <!-- LIVE-CONTRIBUTIONS:START -->
-_Auto-updated 2026-12-25 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
+_Auto-updated 2026-12-26 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
 - Tokless (HoangP8/tokless): 19 merged PRs upstream; no open upstream PRs; 64 wave branches on my fork - work in progress, not upstream contributions until merged
 - Flock (flock-php/flock): 0 merged PRs upstream; no open upstream PRs; 40 wave branches on my fork - work in progress, not upstream contributions until merged
@@ -72,7 +72,7 @@ _Auto-updated 2026-12-25 from live GitHub data by the daily tracker workflow. Me
 ### Own projects - latest releases
 
 <!-- OWN-PROJECTS:START -->
-_Auto-updated 2026-12-25 from the Releases API by the daily tracker workflow._
+_Auto-updated 2026-12-26 from the Releases API by the daily tracker workflow._
 
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
@@ -189,7 +189,7 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 ## Recent activity
 
 <!-- RECENT-ACTIVITY:START -->
-_Auto-updated 2026-12-25 from live GitHub data by the daily tracker workflow._
+_Auto-updated 2026-12-26 from live GitHub data by the daily tracker workflow._
 
 - PR [filamentphp/filament#21543](https://github.com/filamentphp/filament/pull/21543) - Fix x-sortable creating Sortable instances on Livewire clones (open, 2026-12-25)
 - Issue [laravel/rust-framework#1516](https://github.com/laravel/rust-framework/issues/1516) - Bool feature flags fail open - any stored value except literal false reads as active (open, 2026-12-25)
