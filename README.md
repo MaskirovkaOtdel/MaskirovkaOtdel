@@ -11,7 +11,7 @@ I build developer tools, media platforms, and systems software - and I care abou
 ## Currently
 
 <!-- CURRENTLY:START -->
-_Auto-updated 2026-12-29 from live GitHub data by the daily tracker workflow._
+_Auto-updated 2026-12-30 from live GitHub data by the daily tracker workflow._
 
 - Latest ship: [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Newest project: [TesseraDisk](https://github.com/MaskirovkaOtdel/TesseraDisk) - Fast, cross-platform disk space analyzer - treemap, ranked tree and safe cleanup. Tauri v2 + Rust + React. (created 2026-12-18)
@@ -25,22 +25,22 @@ _Auto-updated 2026-12-29 from live GitHub data by the daily tracker workflow._
 Ten active targets - tools I actually use, plus the stack I ship. Real merged work only, no badge farming. Programmes I have taken end to end have moved to Finished contribution programmes below.
 
 <!-- FOCUS-LIST:START -->
-1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 25 wave branches; upstream last pushed 2026-12-29
-2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream; fork with 64 wave branches; upstream last pushed 2026-12-29
-3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 8 open upstream PRs; fork with 100 wave branches; upstream last pushed 2026-12-29
+1. [anomalyco/opencode](https://github.com/anomalyco/opencode) - flagship daily driver; Windows, environment, and docs issues - live status: 3 open upstream PRs; fork with 25 wave branches; upstream last pushed 2026-12-30
+2. [HoangP8/tokless](https://github.com/HoangP8/tokless) - daily driver - live status: 19 merged PRs upstream; fork with 64 wave branches; upstream last pushed 2026-12-30
+3. [tinyauthapp/tinyauth](https://github.com/tinyauthapp/tinyauth) - tiny OIDC auth server in Go - live status: 8 open upstream PRs; fork with 100 wave branches; upstream last pushed 2026-12-30
 4. [flock-php/flock](https://github.com/flock-php/flock) - Laravel dev environment - live status: no PRs by me upstream yet; fork with 40 wave branches; upstream last pushed 2026-12-17
-5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 91 wave branches; upstream last pushed 2026-12-28
+5. [laravel/rust-framework](https://github.com/laravel/rust-framework) - Laravel patterns in Rust (upstream does not accept outside PRs yet) - live status: no PRs by me upstream yet; fork with 91 wave branches; upstream last pushed 2026-12-29
 6. [lissy93/web-check](https://github.com/lissy93/web-check) - TypeScript full-stack and cyber crossover - live status: 2 open upstream PRs; fork with 72 wave branches; upstream last pushed 2026-12-28
-7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 57 wave branches; upstream last pushed 2026-12-29
-8. [astral-sh/uv](https://github.com/astral-sh/uv) - Python package manager written in Rust; daily driver - live status: no PRs by me upstream yet; fork with 1 wave branch; upstream last pushed 2026-12-24
-9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: no PRs by me upstream yet; fork with 3 wave branches; upstream last pushed 2026-12-29
-10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 10 wave branches; upstream last pushed 2026-12-29
+7. [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff) - SQL linting, well-run project - live status: 2 merged PRs upstream, 1 open upstream PR; fork with 57 wave branches; upstream last pushed 2026-12-30
+8. [astral-sh/uv](https://github.com/astral-sh/uv) - Python package manager written in Rust; daily driver - live status: no PRs by me upstream yet; fork with 1 wave branch; upstream last pushed 2026-12-30
+9. [filamentphp/filament](https://github.com/filamentphp/filament) - Laravel admin panel; the stack I ship - live status: no PRs by me upstream yet; fork with 3 wave branches; upstream last pushed 2026-12-30
+10. [biomejs/biome](https://github.com/biomejs/biome) - Rust/TypeScript toolchain; daily driver - live status: no PRs by me upstream yet; fork with 10 wave branches; upstream last pushed 2026-12-30
 <!-- FOCUS-LIST:END -->
 
 ### Live contribution status
 
 <!-- LIVE-CONTRIBUTIONS:START -->
-_Auto-updated 2026-12-29 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
+_Auto-updated 2026-12-30 from live GitHub data by the daily tracker workflow. Merged upstream = contributed; open PRs and fork branches = in progress._
 
 - Tokless (HoangP8/tokless): 19 merged PRs upstream; no open upstream PRs; 64 wave branches on my fork - work in progress, not upstream contributions until merged
 - Flock (flock-php/flock): 0 merged PRs upstream; no open upstream PRs; 40 wave branches on my fork - work in progress, not upstream contributions until merged
@@ -72,7 +72,7 @@ _Auto-updated 2026-12-29 from live GitHub data by the daily tracker workflow. Me
 ### Own projects - latest releases
 
 <!-- OWN-PROJECTS:START -->
-_Auto-updated 2026-12-29 from the Releases API by the daily tracker workflow._
+_Auto-updated 2026-12-30 from the Releases API by the daily tracker workflow._
 
 - WarrantyLocker: latest release warrantylocker-v0.1.0 (2026-12-18)
 - ToolLocker: repo not created yet
@@ -125,7 +125,7 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/achievement-card-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/achievement-card-light.svg">
-  <img alt="Achievement hunt progress: Pull Shark 38/16, Starstruck 2/16, external merged PRs 24/100" src="assets/achievement-card-dark.svg" width="100%">
+  <img alt="Achievement hunt progress: Pull Shark 39/16, Starstruck 2/16, external merged PRs 25/100" src="assets/achievement-card-dark.svg" width="100%">
 </picture>
 
 <!-- Unlock log: badge, date, proof link. Baseline 2026-12-16. -->
@@ -133,7 +133,7 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <!-- ACHIEVEMENT-TABLE:START -->
 | Achievement | How to earn | Tiers | Status |
 | --- | --- | --- | --- |
-| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 38 / 128 to Silver |
+| Pull Shark | Merged pull requests | 2 / 16 / 128 / 1024 | Unlocked - 39 / 128 to Silver |
 | Quickdraw | Close an issue or PR within 5 minutes | One-time | Unlocked |
 | Pair Extraordinaire | Co-authored commits on merged PRs | 1 / 10 / 24 / 48 | Hunting - 0/1 to Base |
 | Galaxy Brain | Accepted answers in repository Discussions | 2 / 8 / 16 / 32 | Hunting - 0/2 to Base |
@@ -144,8 +144,8 @@ Tracking GitHub achievements the Steam way - earned through real merged work, up
 <!-- ACHIEVEMENT-TABLE:END -->
 
 <!-- ACHIEVEMENT-SUMMARY:START -->
-- Unlocked so far: Pull Shark (Bronze - 38 merged PRs), Quickdraw
-- Closest next: Pull Shark - 38/128; Starstruck - 2/16; Pair Extraordinaire - 0/1
+- Unlocked so far: Pull Shark (Bronze - 39 merged PRs), Quickdraw
+- Closest next: Pull Shark - 39/128; Starstruck - 2/16; Pair Extraordinaire - 0/1
 <!-- ACHIEVEMENT-SUMMARY:END -->
 
 <picture>
@@ -189,13 +189,13 @@ Retired and unreleased badges (Arctic Code Vault, Mars 2020, Heart On Your Sleev
 ## Recent activity
 
 <!-- RECENT-ACTIVITY:START -->
-_Auto-updated 2026-12-29 from live GitHub data by the daily tracker workflow._
+_Auto-updated 2026-12-30 from live GitHub data by the daily tracker workflow._
 
+- Issue [flock-php/flock#274](https://github.com/flock-php/flock/issues/274) - mail: Find treats the message ID as a glob pattern ("*" returns a stored message) (open, 2026-12-30)
 - PR [tinyauthapp/tinyauth#1300](https://github.com/tinyauthapp/tinyauth/pull/1300) - fix(oidc): only issue ID tokens for grants with the openid scope (closed, 2026-12-27)
 - PR [tinyauthapp/tinyauth#1295](https://github.com/tinyauthapp/tinyauth/pull/1295) - fix(oidc): advertise userinfo_signed_response_alg_values_supported as none in discovery (closed, 2026-12-27)
 - PR [tinyauthapp/tinyauth#1291](https://github.com/tinyauthapp/tinyauth/pull/1291) - fix(oidc): form-decode basic auth client credentials per RFC 6749 (closed, 2026-12-27)
 - PR [filamentphp/filament#21543](https://github.com/filamentphp/filament/pull/21543) - Fix x-sortable creating Sortable instances on Livewire clones (closed, 2026-12-26)
-- Issue [laravel/rust-framework#1518](https://github.com/laravel/rust-framework/issues/1518) - Pool checkout ignores a failed transaction rollback and hands out the still-dirty conne... (closed, 2026-12-26)
 - Release [TesseraDisk tesseradisk-v0.4.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.4.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.3.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.3.0) (2026-12-18)
 - Release [TesseraDisk tesseradisk-v0.2.0](https://github.com/MaskirovkaOtdel/TesseraDisk/releases/tag/tesseradisk-v0.2.0) (2026-12-18)
